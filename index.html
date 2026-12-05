@@ -175,6 +175,7 @@ audio{width:100%;max-width:400px;margin-top:15px;border-radius:10px}
 <div class="tp-lights" id="tpLights"></div>
 </div>
 <h1>До Нового Года осталось:</h1>
+<button id="salutBtn" onclick="window.__startFW&&window.__startFW()" style="display:block;margin:12px auto 4px;background:linear-gradient(92deg,#e040fb,#ff5252);border:none;color:#fff;font-size:1.05em;font-weight:700;padding:12px 30px;border-radius:14px;cursor:pointer;box-shadow:0 8px 22px rgba(224,64,251,.4)">🎆 Запустить салют</button>
 <p class="subtitle">Erik's New Year Countdown</p>
 <div style="text-align:center"><span class="ny-visits" id="nyVisits">👀 Заходов: …</span></div>
 <div class="countdown">
@@ -267,6 +268,7 @@ fetch('https://eriktalk-api.onrender.com/api/clock-color').then(r=>r.json()).the
   }
   function startFW(){ if(running)return; running=true; startAt=Date.now(); cvs.style.display='block'; raf=requestAnimationFrame(tick); }
   function stopFW(){ running=false; if(raf)cancelAnimationFrame(raf); cvs.style.display='none'; ctx.clearRect(0,0,W,H); }
+  window.__startFW = startFW;
   function celebrate(){ document.getElementById('nyGreet').style.display='flex'; startFW(); }
   const n=new Date();
   const isNY = n.getMonth()===0 && n.getDate()===1;
