@@ -114,6 +114,9 @@ const GIFTS = {
 const $grid = document.getElementById('grid');
 const $status = document.getElementById('status');
 const ADVENT_KEY = 'eyl_advent_opened_' + new Date().getFullYear();
+if (!localStorage.getItem(ADVENT_KEY) && localStorage.getItem('eyl_advent_opened')) {
+  localStorage.setItem(ADVENT_KEY, localStorage.getItem('eyl_advent_opened'));
+}
 const opened = new Set(JSON.parse(localStorage.getItem(ADVENT_KEY) || '[]'));
 let preview = localStorage.getItem('eyl_advent_preview') === '1';
 if (new URLSearchParams(location.search).get('preview') === '1') preview = true;
