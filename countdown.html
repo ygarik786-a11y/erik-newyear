@@ -28,9 +28,16 @@ h2.sec{font-size:1.5em;margin:36px 0 18px}
 .mini-box{background:#1a1a1a;border:2px solid #333;border-radius:10px;padding:8px 4px;flex:1 1 0;min-width:0;max-width:86px}
 .mini-num{font-size:1.5em;font-weight:bold;color:var(--cd-color,#aaff00);text-shadow:0 0 8px var(--cd-color,#aaff00);font-variant-numeric:tabular-nums;font-family:'Courier New',monospace;background:#0a0f0a;padding:4px 2px;border-radius:6px}
 @media (max-width:420px){.mini-num{font-size:1.15em}.mini-label{font-size:.62em}}
+@media (max-width:520px){.card{padding:16px}.card h3{font-size:1.12em}}
+.card h3{min-height:1.35em;display:flex;align-items:center;justify-content:center}
 .mini-label{color:#888;margin-top:4px;font-size:.72em;text-transform:uppercase;letter-spacing:1px}
 .del-btn{position:absolute;top:10px;right:10px;z-index:3;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:stretch}
+.grid .card{margin:0;max-width:none;display:flex;transition:transform .25s,box-shadow .25s}
+.grid .card:hover{transform:translateY(-3px)}
+.grid .card-inner{flex:1;display:flex;flex-direction:column}
+.grid .mini-cd{margin-top:auto;padding-top:12px}
+.mini-num{white-space:nowrap}
 .footer{color:#666;margin-top:40px;font-size:.9em}
 .topnav{position:relative;z-index:3;display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
 .topnav a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-size:.95em;transition:all .3s}
@@ -201,10 +208,14 @@ function renderMy(){
 }
 function renderHol(){
  const box=document.getElementById('holidays');box.innerHTML='';
+ HOLIDAYS.sort((a,b)=>a.fn()-b.fn()); // ближайший праздник — первым
  HOLIDAYS.forEach((h,i)=>{
   const t=h.fn();
   const el=document.createElement('div');el.className='card';
   el.style.setProperty('--cd-color',window.CLOCK_COLOR||h.c);
+  el.style.background='linear-gradient(160deg,'+h.c+'38,rgba(255,255,255,.04) 65%)';
+  el.style.borderColor=h.c+'80';
+  el.style.boxShadow='0 6px 22px rgba(0,0,0,.35),0 0 16px '+h.c+'30';
   el.innerHTML='<div class="card-inner"><h3>'+h.e+' '+h.n+'</h3><div class="cdate">'+t.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+'</div><div class="mini-cd" id="hol-cd-'+i+'"></div></div>';
   box.appendChild(el);
  });
@@ -221,10 +232,14 @@ async function loadFriends(){
  try{const r=await fetch(API+'/api/birthdays');FRIENDS=await r.json()}catch(e){FRIENDS=[]}
  const box=document.getElementById('friends-bdays');box.innerHTML='';
  if(!FRIENDS.length){box.innerHTML='<p class="hint">Пока пусто — добавь свой день рождения ниже 🎂</p>';return}
+ FRIENDS.sort((a,b)=>nextOccur(a.month-1,a.day)-nextOccur(b.month-1,b.day));
  FRIENDS.forEach((b,i)=>{
   const t=nextOccur(b.month-1,b.day);
   const el=document.createElement('div');el.className='card';
   el.style.setProperty('--cd-color',window.CLOCK_COLOR||'#4dd8ff');
+  el.style.background='linear-gradient(160deg,#4dd8ff38,rgba(255,255,255,.04) 65%)';
+  el.style.borderColor='#4dd8ff80';
+  el.style.boxShadow='0 6px 22px rgba(0,0,0,.35),0 0 16px #4dd8ff30';
   const age=b.year?(' · исполнится '+(t.getFullYear()-b.year)):'';
   el.innerHTML='<div class="card-inner"><h3>🎂 '+String(b.name).replace(/</g,'&lt;')+'</h3><div class="cdate">'+t.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+age+'</div><div class="mini-cd" id="fb-cd-'+i+'"></div></div>';
   box.appendChild(el);
