@@ -144,12 +144,30 @@ function mothersDay(){
   if(t>now)return t;
  }
 }
+// Православная Пасха: дата плавающая, считается сама на каждый год
+function easterDay(y){
+ const a=y%4,b=y%7,c=y%19;
+ const d=(19*c+15)%30;
+ const e=(2*a+4*b-d+34)%7;
+ const m=Math.floor((d+e+114)/31);
+ const day=((d+e+114)%31)+1;
+ const off=Math.floor(y/100)-Math.floor(y/400)-2; // юлианский календарь → обычный
+ return new Date(y,m-1,day+off,0,0,0);
+}
+function nextEaster(){
+ const now=new Date();
+ for(let y=now.getFullYear();y<=now.getFullYear()+1;y++){
+  const t=easterDay(y);
+  if(t>now)return t;
+ }
+}
 const HOLIDAYS=[
  {e:'🌟',n:'Рождество · 25 декабря',c:'#ffd700',fn:()=>nextOccur(11,25)},
  {e:'🎄',n:'Новый год',c:'#aaff00',fn:()=>nextOccur(0,1)},
  {e:'⭐',n:'Рождество Христово',c:'#ffd700',fn:()=>nextOccur(0,7)},
  {e:'🎂',n:'День рождения Erik',c:'#ff6ec7',fn:()=>nextOccur(1,2)},
  {e:'💘',n:'День святого Валентина',c:'#ff4d6d',fn:()=>nextOccur(1,14)},
+ {e:'🐣',n:'Пасха',c:'#ffb3d9',fn:nextEaster},
  {e:'💐',n:'День матери',c:'#c77dff',fn:mothersDay},
  {e:'🎃',n:'Хэллоуин',c:'#ff8c1a',fn:()=>nextOccur(9,31)}
 ];
