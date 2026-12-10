@@ -38,6 +38,16 @@ h2.sec{font-size:1.5em;margin:36px 0 18px}
 .grid .card-inner{flex:1;display:flex;flex-direction:column}
 .grid .mini-cd{margin-top:auto;padding-top:12px}
 .mini-num{white-space:nowrap}
+/* Яркие кубики праздников, как плитки в админке E.Y.L */
+.card.tile{border:2px solid rgba(255,255,255,.35)}
+.card.tile .card-inner{background:transparent;padding:18px 14px}
+.hol-ico{font-size:2.5em;line-height:1.15;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.card.tile h3{color:color-mix(in srgb,var(--tile-c,#fff) 16%,white);font-size:1.35em;font-weight:800;letter-spacing:.3px;text-shadow:0 2px 6px rgba(0,0,0,.6),0 0 14px var(--tile-c,#fff),0 0 30px var(--tile-c,#fff);margin-top:4px}
+.card.tile .cdate{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65),0 0 12px var(--tile-c,#fff);font-weight:700}
+.card.tile .mini-box{background:rgba(8,8,24,.55);border-color:rgba(255,255,255,.4)}
+.card.tile .mini-label{color:rgba(255,255,255,.88)}
+@media (min-width:521px){.card.tile h3{min-height:2.6em}}
+@media (max-width:520px){.card.tile h3{font-size:1.18em}}
 .footer{color:#666;margin-top:40px;font-size:.9em}
 .topnav{position:relative;z-index:3;display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
 .topnav a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-size:.95em;transition:all .3s}
@@ -169,14 +179,14 @@ function nextEaster(){
  }
 }
 const HOLIDAYS=[
- {e:'🌟',n:'Рождество · 25 декабря',c:'#ffd700',fn:()=>nextOccur(11,25)},
- {e:'🎄',n:'Новый год',c:'#aaff00',fn:()=>nextOccur(0,1)},
- {e:'⭐',n:'Рождество Христово',c:'#ffd700',fn:()=>nextOccur(0,7)},
- {e:'🎂',n:'День рождения Erik',c:'#ff6ec7',fn:()=>nextOccur(1,2)},
- {e:'💘',n:'День святого Валентина',c:'#ff4d6d',fn:()=>nextOccur(1,14)},
- {e:'🐣',n:'Пасха',c:'#ffb3d9',fn:nextEaster},
- {e:'💐',n:'День матери',c:'#c77dff',fn:mothersDay},
- {e:'🎃',n:'Хэллоуин',c:'#ff8c1a',fn:()=>nextOccur(9,31)}
+ {e:'🌟',n:'Рождество · 25 декабря',c:'#ffb300',fn:()=>nextOccur(11,25)},
+ {e:'🎄',n:'Новый год',c:'#00c853',fn:()=>nextOccur(0,1)},
+ {e:'⭐',n:'Рождество Христово',c:'#039be5',fn:()=>nextOccur(0,7)},
+ {e:'🎂',n:'День рождения Erik',c:'#ec407a',fn:()=>nextOccur(1,2)},
+ {e:'💘',n:'День святого Валентина',c:'#e53935',fn:()=>nextOccur(1,14)},
+ {e:'🐣',n:'Пасха',c:'#00bfa5',fn:nextEaster},
+ {e:'💐',n:'День матери',c:'#9c27b0',fn:mothersDay},
+ {e:'🎃',n:'Хэллоуин',c:'#fb8c00',fn:()=>nextOccur(9,31)}
 ];
 const CD_COLORS=['#aaff00','#4dd8ff','#ff6ec7','#ffd700','#c77dff','#ff8c1a','#7dff6a','#ff5a5a'];
 
@@ -211,12 +221,13 @@ function renderHol(){
  HOLIDAYS.sort((a,b)=>a.fn()-b.fn()); // ближайший праздник — первым
  HOLIDAYS.forEach((h,i)=>{
   const t=h.fn();
-  const el=document.createElement('div');el.className='card';
-  el.style.setProperty('--cd-color',window.CLOCK_COLOR||h.c);
-  el.style.background='linear-gradient(160deg,'+h.c+'38,rgba(255,255,255,.04) 65%)';
-  el.style.borderColor=h.c+'80';
-  el.style.boxShadow='0 6px 22px rgba(0,0,0,.35),0 0 16px '+h.c+'30';
-  el.innerHTML='<div class="card-inner"><h3>'+h.e+' '+h.n+'</h3><div class="cdate">'+t.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+'</div><div class="mini-cd" id="hol-cd-'+i+'"></div></div>';
+  const el=document.createElement('div');el.className='card tile';
+  el.style.setProperty('--tile-c',h.c);
+  el.style.setProperty('--cd-color',window.CLOCK_COLOR||('color-mix(in srgb,'+h.c+' 28%,white)'));
+  el.style.backgroundColor=h.c;
+  el.style.background='linear-gradient(150deg,color-mix(in srgb,'+h.c+' 75%,white),'+h.c+' 52%,color-mix(in srgb,'+h.c+' 70%,black))';
+  el.style.boxShadow='0 8px 26px '+h.c+'66';
+  el.innerHTML='<div class="card-inner"><div class="hol-ico">'+h.e+'</div><h3>'+h.n+'</h3><div class="cdate">'+t.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+'</div><div class="mini-cd" id="hol-cd-'+i+'"></div></div>';
   box.appendChild(el);
  });
 }
@@ -235,13 +246,14 @@ async function loadFriends(){
  FRIENDS.sort((a,b)=>nextOccur(a.month-1,a.day)-nextOccur(b.month-1,b.day));
  FRIENDS.forEach((b,i)=>{
   const t=nextOccur(b.month-1,b.day);
-  const el=document.createElement('div');el.className='card';
-  el.style.setProperty('--cd-color',window.CLOCK_COLOR||'#4dd8ff');
-  el.style.background='linear-gradient(160deg,#4dd8ff38,rgba(255,255,255,.04) 65%)';
-  el.style.borderColor='#4dd8ff80';
-  el.style.boxShadow='0 6px 22px rgba(0,0,0,.35),0 0 16px #4dd8ff30';
+  const el=document.createElement('div');el.className='card tile';
+  el.style.setProperty('--tile-c','#039be5');
+  el.style.setProperty('--cd-color',window.CLOCK_COLOR||'color-mix(in srgb,#039be5 28%,white)');
+  el.style.backgroundColor='#039be5';
+  el.style.background='linear-gradient(150deg,color-mix(in srgb,#039be5 75%,white),#039be5 52%,color-mix(in srgb,#039be5 70%,black))';
+  el.style.boxShadow='0 8px 26px #039be566';
   const age=b.year?(' · исполнится '+(t.getFullYear()-b.year)):'';
-  el.innerHTML='<div class="card-inner"><h3>🎂 '+String(b.name).replace(/</g,'&lt;')+'</h3><div class="cdate">'+t.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+age+'</div><div class="mini-cd" id="fb-cd-'+i+'"></div></div>';
+  el.innerHTML='<div class="card-inner"><div class="hol-ico">🎂</div><h3>'+String(b.name).replace(/</g,'&lt;')+'</h3><div class="cdate">'+t.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+age+'</div><div class="mini-cd" id="fb-cd-'+i+'"></div></div>';
   box.appendChild(el);
  });
  tick();
