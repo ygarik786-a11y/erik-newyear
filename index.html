@@ -184,6 +184,35 @@ audio{width:100%;max-width:400px;margin-top:15px;border-radius:10px}
 <div class="time-box"><div class="time-num" id="minutes">0</div><div class="time-label">минут</div></div>
 <div class="time-box"><div class="time-num" id="seconds">0</div><div class="time-label">секунд</div></div>
 </div>
+
+<style>
+.god-card{max-width:520px;margin:6px auto 46px;padding:26px 20px 22px;border-radius:24px;background:linear-gradient(150deg,#b71c1c,#e65100 55%,#f9a825);border:3px solid #ffd54f;box-shadow:0 14px 44px rgba(0,0,0,.5),0 0 34px rgba(255,213,79,.35);text-align:center;position:relative;z-index:2}
+.god-emoji{font-size:96px;line-height:1.1;display:block;animation:godSway 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+@keyframes godSway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+.god-title{color:#fff;font-size:1.85em;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 18px rgba(255,235,59,.75);margin:8px 0 4px}
+.god-next{color:#fff8e1;font-size:1.12em;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+@media(max-width:640px){.god-emoji{font-size:80px}.god-title{font-size:1.55em}}
+</style>
+<div class="god-card" id="godZhivotnogo">
+<span class="god-emoji" id="godEmoji">🐴</span>
+<div class="god-title" id="godTitle">2026 — Год Лошади</div>
+<div class="god-next" id="godNext">Следующий, 2027 — Год Козы 🐐</div>
+</div>
+<script>
+(function(){
+var animals=[["Дракона","🐲"],["Змеи","🐍"],["Лошади","🐴"],["Козы","🐐"],["Обезьяны","🐵"],["Петуха","🐓"],["Собаки","🐶"],["Свиньи","🐷"],["Крысы","🐭"],["Быка","🐂"],["Тигра","🐯"],["Кролика","🐰"]];
+function animalOf(y){return animals[((y-2024)%12+12)%12];}
+function render(){
+var y=new Date().getFullYear();
+var a=animalOf(y),n=animalOf(y+1);
+document.getElementById('godEmoji').textContent=a[1];
+document.getElementById('godTitle').textContent=y+' — Год '+a[0];
+document.getElementById('godNext').textContent='Следующий, '+(y+1)+' — Год '+n[0]+' '+n[1];
+}
+render();
+setInterval(render,60000);
+})();
+</script>
 <div class="tearcal-wrap">
 <div class="tearcal" id="tearcal" title="Нажми, чтобы оторвать листочек">
 <div class="tc-plate"><span class="tc-ring" style="left:52px"></span><span class="tc-ring" style="right:52px"></span></div>
