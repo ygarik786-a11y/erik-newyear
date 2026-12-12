@@ -73,12 +73,17 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 <button class="btn ghost small" id="profile-back">← Форум</button>
 <div class="ig-head"><div class="ig-ava" id="profile-ava"></div>
 <div class="ig-stats"><div><b id="st-topics">0</b><span>темы</span></div><div><b id="st-posts">0</b><span>сообщения</span></div><div><b id="st-views">0</b><span>просмотры</span></div></div></div>
+<div id="erik-gallery" class="hidden" style="margin-top:14px">
+<div id="gallery-track" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
+<img src="https://eriksocial.alwaysdata.net/static/erik-ava1.jpg" style="width:100%;flex:0 0 100%;aspect-ratio:1;object-fit:cover;border-radius:20px;scroll-snap-align:center">
+<img src="https://eriksocial.alwaysdata.net/static/erik-ava2.jpg" style="width:100%;flex:0 0 100%;aspect-ratio:1;object-fit:cover;border-radius:20px;scroll-snap-align:center">
+</div><div style="text-align:center;color:#98989f;margin-top:6px">● ○ &nbsp;листай пальцем 👉</div></div>
 <h2 id="profile-nick" style="margin:12px 0 2px"></h2>
 <div class="meta" id="profile-meta"></div>
 <p id="profile-bio" style="margin:8px 0;white-space:pre-wrap"></p>
 <div class="ig-btns"><button class="btn" id="edit-profile">Редактировать</button><button class="btn ghost" id="share-profile">Поделиться</button></div>
 <div id="edit-box" class="hidden"><textarea id="bio-input" maxlength="160" placeholder="О себе… например: Создатель E.Y.L 🎄"></textarea>
-<div class="emoji-row" id="emoji-pick2"></div>
+<div id="erik-photos" class="hidden"><p class="meta">👑 Только для Erik — твои фото:</p><div style="display:flex;gap:10px"><img id="pick-erik1" src="https://eriksocial.alwaysdata.net/static/erik-ava1.jpg" style="width:86px;height:86px;border-radius:50%;object-fit:cover;cursor:pointer;border:3px solid #ffd54a"><img id="pick-erik2" src="https://eriksocial.alwaysdata.net/static/erik-ava2.jpg" style="width:86px;height:86px;border-radius:50%;object-fit:cover;cursor:pointer;border:3px solid #ffd54a"></div></div><div class="emoji-row" id="emoji-pick2"></div>
 <button class="btn gold" id="save-profile">Сохранить</button><div class="err" id="profile-err"></div></div>
 <div class="hl" id="profile-hl"></div>
 <div class="ig-tabs"><button class="active">▦</button><button id="ig-msg-tab">💬</button></div>
@@ -105,7 +110,7 @@ const COLORS=['#ff5a5a','#0a84ff','#30d158','#bf5af2','#ff9f0a','#64d2ff','#ff37
 function colorFor(n){let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]}
 function me(){try{return JSON.parse(localStorage.getItem('forum_me')||'null')}catch(e){return null}}
 function when(ts){const d=new Date(ts*1000),now=new Date();if(d.toDateString()===now.toDateString())return d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});return d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}
-function avaHTML(p){const e=p.avatar&&p.avatar.length<=8?p.avatar:String(p.nick||'?')[0].toUpperCase();return '<div class="ava" style="background:'+colorFor(p.nick)+'">'+esc(e)+'<span class="online"></span></div>'}
+function avaHTML(p){if(p.avatar==='erik1'||p.avatar==='erik2')return '<div class="ava" style="overflow:hidden;padding:0"><img src="/'+p.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover"><span class="online"></span></div>';const e=p.avatar&&p.avatar.length<=8?p.avatar:String(p.nick||'?')[0].toUpperCase();return '<div class="ava" style="background:'+colorFor(p.nick)+'">'+esc(e)+'<span class="online"></span></div>'}
 function nickHTML(p){return '<b style="color:'+esc(p.color||'#fff')+'">'+esc(p.nick)+'</b>'+(p.admin?' <span class="check">✔</span>':'')}
 function textHTML(s){return esc(s).replace(/\[kb:([a-z0-9_]+\.gif)\]/gi,'<img class="kb" src="'+KB+'$1" alt="">')}
 async function api(path,opt){const r=await fetch(API+path,opt);const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Ошибка');return d}
@@ -142,10 +147,10 @@ $('tab-cats').onclick=()=>{$('tab-cats').classList.add('active');$('tab-all').cl
 const goNew=()=>$('new-card').scrollIntoView({behavior:'smooth'});$('plus').onclick=goNew;$('nav-new').onclick=goNew;
 $('nav-home').onclick=()=>{$('profile-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('list-view').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};$('nav-me').onclick=()=>{const u=me();if(!u){$('auth-card').scrollIntoView({behavior:'smooth'});return}
 $('list-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('profile-view').classList.remove('hidden');
-$('profile-ava').textContent=u.avatar||'🎅';$('profile-ava').style.background=colorFor(u.nick);
+if(u.avatar==='erik1'||u.avatar==='erik2'){$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+u.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{$('profile-ava').textContent=u.avatar||'🎅'}$('profile-ava').style.background=colorFor(u.nick);
 $('profile-nick').innerHTML=nickHTML(u);$('profile-meta').textContent=u.admin?'👑 Создатель E.Y.L Forum':'Участник E.Y.L Forum';
 const mine=topics.filter(x=>x.nick===u.nick);$('st-topics').textContent=mine.length;
-$('st-posts').textContent=mine.reduce((a,x)=>a+(x.posts||0),0);$('st-views').textContent=mine.reduce((a,x)=>a+(x.views||0),0);$('profile-bio').textContent=u.bio||'';$('bio-input').value=u.bio||'';$('profile-hl').innerHTML=CATS.slice(1).map(c=>'<div><i>'+c[1]+'</i>'+c[2]+'</div>').join('');
+$('st-posts').textContent=mine.reduce((a,x)=>a+(x.posts||0),0);$('st-views').textContent=mine.reduce((a,x)=>a+(x.views||0),0);$('profile-bio').textContent=u.bio||'';$('bio-input').value=u.bio||'';$('erik-gallery').classList.toggle('hidden',u.nick.toLowerCase()!=='erik');$('profile-hl').innerHTML=CATS.slice(1).map(c=>'<div><i>'+c[1]+'</i>'+c[2]+'</div>').join('');
 $('my-topics').innerHTML=mine.length?mine.map(x=>'<div class="row" data-id="'+x.id+'">'+avaHTML(x)+'<div class="row-main"><div class="row-title">'+esc(x.title)+'</div><div class="row-sub">'+(CATNAME[x.category]||'')+' · 👁 '+(x.views||0)+'</div></div></div>').join(''):'<div class="empty">Ты ещё не создавал тем ✨</div>';
 document.querySelectorAll('#my-topics .row').forEach(e=>e.onclick=()=>{$('profile-view').classList.add('hidden');openTopic(+e.dataset.id)});
 scrollTo(0,0)};
@@ -156,10 +161,12 @@ function fillKb(box,ta){box.innerHTML=KOL.map(k=>'<img src="'+KB+k+'" data-k="'+
 fillKb($('kb-new'),$('new-text'));fillKb($('kb-reply'),$('reply-text'));
 $('kb-btn-new').onclick=()=>$('kb-new').classList.toggle('open');$('kb-btn-reply').onclick=()=>$('kb-reply').classList.toggle('open');
 for(let i=0;i<28;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.opacity=.25+Math.random()*.6;f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*10)+'s';$('snow').appendChild(f)}
-$('edit-profile').onclick=()=>$('edit-box').classList.toggle('hidden');
+$('edit-profile').onclick=()=>{$('edit-box').classList.toggle('hidden');$('erik-photos').classList.toggle('hidden',!(me()&&me().nick.toLowerCase()==='erik'))};
+$('pick-erik1').onclick=()=>{chosenEmoji='erik1';$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/erik-ava1.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'};
+$('pick-erik2').onclick=()=>{chosenEmoji='erik2';$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/erik-ava2.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'};
 $('share-profile').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share-profile').textContent='Ссылка скопирована ✓'}catch(e){}};
 $('save-profile').onclick=async()=>{try{const d=await api('/api/forum/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:me().token,bio:$('bio-input').value.trim(),avatar:chosenEmoji})});
-const u=me();u.bio=d.bio;u.avatar=d.avatar;localStorage.setItem('forum_me',JSON.stringify(u));$('profile-bio').textContent=d.bio;$('profile-ava').textContent=d.avatar;$('edit-box').classList.add('hidden')}catch(e){$('profile-err').textContent=e.message}};
+const u=me();u.bio=d.bio;u.avatar=d.avatar;localStorage.setItem('forum_me',JSON.stringify(u));$('profile-bio').textContent=d.bio;if(d.avatar==='erik1'||d.avatar==='erik2'){$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+d.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{$('profile-ava').textContent=d.avatar}$('edit-box').classList.add('hidden')}catch(e){$('profile-err').textContent=e.message}};
 ['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙','😂','😍','🤩','🥳','🦊','🐻','🐼','🦄','👻','🤖'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{chosenEmoji=e;$('profile-ava').textContent=e};$('emoji-pick2').appendChild(b)});
 renderCats();renderAuth();loadTopics();
 </script></body></html>
