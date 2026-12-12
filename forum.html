@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💬 E.Y.L Forum — Новый год у Erik</title>
+<meta name="description" content="Новогодний E.Y.L Forum без регистрации: темы, ответы, своё фото с галочкой и смайлики-колобки из аськи.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07072b;--card:#141444;--card2:#1b1b5c;--text:#fff;--muted:#b9b9e8;--accent:#35d05a;--gold:#ffd54a;--pink:#ff5a8a;--input:#0e0e38}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -100px,#2b2b8f,var(--bg));color:var(--text);min-height:100vh}
+a{color:#8fd3ff}
+.topnav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px;background:rgba(7,7,43,.92);backdrop-filter:blur(8px);scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;color:#fff;text-decoration:none;background:var(--card2);border:1px solid #34348a;padding:8px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.topnav a.active{background:var(--accent);color:#062b12}
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 40px;position:relative;z-index:2}
+h1{margin:8px 0 2px;font-size:34px;text-align:center;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #34348a;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{margin:0 0 10px;font-size:20px}
+.profile{display:flex;gap:12px;align-items:center}
+.ava{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#23236e;border:3px solid var(--gold);flex:0 0 auto;display:grid;place-items:center;font-size:34px;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+.fields{flex:1;min-width:0;display:grid;gap:8px}
+input,textarea{width:100%;background:var(--input);color:#fff;border:1px solid #3a3a96;border-radius:12px;padding:11px 12px;font-size:16px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:#062b12;border:0;border-radius:999px;padding:11px 18px;font-weight:900;font-size:16px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:#4a3200}
+.btn.ghost{background:#23236e;color:#fff;border:1px solid #3a3a96}
+.btn.small{padding:8px 13px;font-size:14px}
+.hint{color:var(--muted);font-size:13px;line-height:1.45}
+.check{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:12px;font-weight:900;vertical-align:-3px;margin-left:4px}
+.topic{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid #30307f;background:rgba(255,255,255,.045);border-radius:16px;margin:9px 0;cursor:pointer}
+.topic:active{background:rgba(255,255,255,.09)}
+.topic .ava{width:52px;height:52px;border-width:2px;font-size:24px}
+.topic-title{font-weight:900;font-size:17px;line-height:1.25;word-break:break-word}
+.meta{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.45}
+.badge{background:var(--gold);color:#4a3200;border-radius:999px;padding:2px 8px;font-weight:900;font-size:12px}
+.post{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid #2b2b78}
+.post:last-child{border-bottom:0}
+.post .ava{width:54px;height:54px;border-width:2px;font-size:25px}
+.post-body{flex:1;min-width:0}
+.nick{font-weight:900;word-break:break-word}
+.text{white-space:pre-wrap;word-break:break-word;line-height:1.5;margin-top:4px}
+.text img.kb{width:42px;height:42px;object-fit:contain;vertical-align:middle;margin:1px}
+.kb-panel{display:none;margin-top:10px;background:#0b0b34;border:1px solid #34348a;border-radius:16px;padding:10px}
+.kb-panel.open{display:block}
+.kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-height:300px;overflow:auto}
+.kb-grid button{background:rgba(255,255,255,.06);border:1px solid #2d2d7d;border-radius:12px;padding:5px;cursor:pointer}
+.kb-grid img{width:42px;height:42px;object-fit:contain;display:block;margin:auto}
+.empty{text-align:center;color:var(--muted);padding:22px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#11113f;border:1px solid var(--gold);color:#fff;padding:11px 16px;border-radius:999px;z-index:50;display:none;max-width:92vw;text-align:center;font-weight:800}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:560px){h1{font-size:29px}.profile{align-items:flex-start}.ava{width:64px;height:64px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow"></canvas>
+<nav class="topnav">
+<a href="/">🏠 Главная</a><a href="/countdown.html">⏳ Отсчёты</a><a href="/advent.html">🎁 Календарь</a><a href="/wish.html">🎅 Желание</a><a href="/forum.html" class="active">💬 E.Y.L Forum</a><a href="/rooms.html">🎙 Комнаты</a><a href="https://eriksocial.alwaysdata.net">🌐 E.Y.L</a>
+</nav>
+<div class="wrap">
+<h1>💬 E.Y.L Forum</h1>
+<p class="sub">Без регистрации! Напиши ник, поставь своё фото — и общайся 🎄</p>
+
+<section class="card">
+<h2>👤 Ты на форуме</h2>
+<div class="profile">
+<div class="ava" id="my-ava">🎅</div>
+<div class="fields">
+<input id="nick" maxlength="20" placeholder="Твой ник, например Erik">
+<div class="row">
+<label class="btn gold small" for="photo">📷 Моё фото</label>
+<input id="photo" type="file" accept="image/*" hidden>
+<input id="color" type="color" value="#35d05a" style="width:52px;height:42px;padding:3px" title="Цвет ника">
+<button class="btn ghost small" id="clear-photo" type="button">Убрать фото</button>
+</div>
+<input id="pin" type="password" maxlength="20" placeholder="PIN админа — только для галочки ✓ (Erik)">
+<div class="hint">Регистрации и пароля нет. Ник и фото хранятся в твоём телефоне и показываются рядом с твоими сообщениями. Галочка ✓ появится у Erik, если ввести PIN админа.</div>
+</div>
+</div>
+</section>
+
+<div id="list-view">
+<section class="card">
+<h2>✨ Новая тема</h2>
+<input id="new-title" maxlength="90" placeholder="Название темы">
+<div style="height:8px"></div>
+<textarea id="new-text" maxlength="1500" placeholder="Напиши первое сообщение..."></textarea>
+<div class="row" style="margin-top:10px">
+<button class="btn" id="create-topic">Создать тему 🎄</button>
+<button class="btn ghost" data-kb="new-text">🟡 Смайлики из аськи</button>
+</div>
+<div class="kb-panel" id="kb-new-text"></div>
+</section>
+
+<section class="card">
+<h2>🎄 Темы форума</h2>
+<div id="topics"><div class="empty">Загружаю темы…</div></div>
+</section>
+</div>
+
+<div id="topic-view" style="display:none">
+<button class="btn ghost" id="back">← Все темы</button>
+<section class="card">
+<h2 id="topic-title"></h2>
+<div id="posts"></div>
+</section>
+<section class="card">
+<h2>💬 Ответить</h2>
+<textarea id="reply-text" maxlength="1500" placeholder="Напиши ответ..."></textarea>
+<div class="row" style="margin-top:10px">
+<button class="btn" id="send-reply">Отправить</button>
+<button class="btn ghost" data-kb="reply-text">🟡 Смайлики из аськи</button>
+</div>
+<div class="kb-panel" id="kb-reply-text"></div>
+</section>
+</div>
+</div>
+<footer>🎄 E.Y.L Forum © 2026 · <a href="/">На главную</a></footer>
+<div class="toast" id="toast"></div>
+<script>
+const API='https://eriktalk-api.onrender.com';
+const KB_BASE='https://eriksocial.alwaysdata.net/static/kolobki/';
+const KOLOBKI=['smile.gif','biggrin.gif','lol.gif','rofl.gif','haha.gif','wink.gif','blush.gif','cool.gif','good.gif','clapping.gif','dance.gif','dance2.gif','party.gif','ded_moroz.gif','santa.gif','icq_hi.gif','hi.gif','bye.gif','kiss.gif','kiss3.gif','air_kiss.gif','heart.gif','give_heart.gif','give_rose.gif','girl_in_love.gif','man_in_love.gif','flirt.gif','girl_flirt.gif','angel.gif','girl_angel.gif','diablo.gif','crazy.gif','wacko.gif','shok.gif','mad.gif','angry2.gif','sad.gif','cry2.gif','boredom.gif','snoozer_likelinux_man.gif','coffee.gif','drinks.gif','music.gif','gamer.gif','gamer1.gif','friends.gif','greeting.gif','congratulate.gif','d_birthday.gif','fire.gif','bomb.gif','box.gif','chicken.gif','dog.gif','meowth.gif','bee.gif','bird.gif','pig_ball.gif','pooh.gif','preved.gif','JC-LOL.gif','JC-ROFL.gif','JC_clap.gif','JC_dance.gif','JC_coffee.gif','JC_cheers.gif','Cherna-cat.gif','Cherna-dancee.gif','Cherna-champagne.gif','Cherna-ua.gif','connie_mini_cool.gif','connie_mini_dance-1.gif','connie_mini_girlwinky.gif','connie_mini_boywinky.gif'];
+const $=id=>document.getElementById(id);
+let currentTopic=null;
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3200)}
+function profile(){return{nick:($('nick').value.trim()||'Гость').slice(0,20),color:$('color').value,avatar:localStorage.getItem('forum_avatar')||'',pin:$('pin').value}}
+function saveProfile(){localStorage.setItem('forum_nick',$('nick').value);localStorage.setItem('forum_color',$('color').value);localStorage.setItem('forum_pin',$('pin').value);renderMyAva()}
+function renderMyAva(){const a=localStorage.getItem('forum_avatar');$('my-ava').innerHTML=a?'<img src="'+a+'" alt="">':'🎅'}
+function avaHTML(p){return '<div class="ava">'+(p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'🎅')+'</div>'}
+function nickHTML(p){return '<span class="nick" style="color:'+esc(p.color||'#35d05a')+'">'+esc(p.nick)+'</span>'+(p.admin?'<span class="check" title="Проверенный">✓</span>':'')}
+function textHTML(t){return esc(t).replace(/\[kb:([A-Za-z0-9_.-]+\.gif)\]/g,(m,n)=>'<img class="kb" src="'+KB_BASE+n+'" alt="колобок" loading="lazy">')}
+function when(ts){const d=new Date(ts*1000);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+async function api(path,opts){const r=await fetch(API+path,opts);let d=null;try{d=await r.json()}catch(e){}if(!r.ok)throw new Error((d&&d.error)||r.status);return d}
+async function loadTopics(){
+ try{
+  const topics=await api('/api/forum/topics');
+  $('topics').innerHTML=topics.length?topics.map(t=>
+   '<div class="topic" data-id="'+t.id+'">'+avaHTML(t)+'<div style="flex:1;min-width:0"><div class="topic-title">'+esc(t.title)+'</div><div class="meta">Автор: '+nickHTML(t)+' · 💬 '+t.posts+' · последний: '+esc(t.last_nick)+'<br>'+when(t.updated)+'</div></div><span class="badge">открыть</span></div>'
+  ).join(''):'<div class="empty">Пока нет тем. Создай первую 🎄</div>';
+  document.querySelectorAll('.topic').forEach(e=>e.onclick=()=>openTopic(+e.dataset.id));
+ }catch(e){$('topics').innerHTML='<div class="empty">Форум просыпается, подожди минутку и обнови страницу 🎄</div>'}
+}
+async function openTopic(id){
+ try{
+  const d=await api('/api/forum/topics/'+id);currentTopic=id;
+  $('topic-title').textContent=d.topic.title;
+  $('posts').innerHTML=d.posts.map(p=>'<div class="post">'+avaHTML(p)+'<div class="post-body">'+nickHTML(p)+'<div class="meta">'+when(p.ts)+'</div><div class="text">'+textHTML(p.text)+'</div></div></div>').join('');
+  $('list-view').style.display='none';$('topic-view').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+ }catch(e){toast('Не получилось открыть тему')}
+}
+function buildKb(target){
+ const panel=$('kb-'+target);if(panel.dataset.built)return;panel.dataset.built='1';
+ panel.innerHTML='<div class="hint" style="margin-bottom:8px">Нажми колобка — он вставится в сообщение 🟡</div><div class="kb-grid">'+KOLOBKI.map(n=>'<button type="button" data-kb-name="'+n+'"><img src="'+KB_BASE+n+'" alt="" loading="lazy"></button>').join('')+'</div>';
+ panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ta=$(target);ta.value+=(ta.value&&!ta.value.endsWith(' ')?' ':'')+'[kb:'+b.dataset.kbName+'] ';ta.focus()});
+}
+document.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{const t=b.dataset.kb;buildKb(t);$('kb-'+t).classList.toggle('open')});
+$('photo').onchange=()=>{
+ const f=$('photo').files[0];if(!f)return;
+ const img=new Image();const url=URL.createObjectURL(f);
+ img.onload=()=>{
+  const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d');
+  const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);
+  localStorage.setItem('forum_avatar',c.toDataURL('image/jpeg',.82));URL.revokeObjectURL(url);renderMyAva();toast('Фото поставлено 📷');
+ };
+ img.src=url;
+};
+$('clear-photo').onclick=()=>{localStorage.removeItem('forum_avatar');renderMyAva()};
+['nick','color','pin'].forEach(id=>$(id).addEventListener('input',saveProfile));
+$('create-topic').onclick=async()=>{
+ const title=$('new-title').value.trim(),text=$('new-text').value.trim();
+ if(!title||!text)return toast('Напиши название и сообщение');
+ try{const d=await api('/api/forum/topics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...profile(),title,text})});
+ $('new-title').value='';$('new-text').value='';toast(d.admin?'Тема создана, галочка ✓ у тебя!':'Тема создана 🎄');await loadTopics();openTopic(d.id);
+ }catch(e){toast(e.message==='banned'?'Этот ник заблокирован':'Не получилось, попробуй ещё')}
+};
+$('send-reply').onclick=async()=>{
+ const text=$('reply-text').value.trim();if(!text)return toast('Напиши ответ');
+ try{await api('/api/forum/topics/'+currentTopic+'/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...profile(),text})});
+ $('reply-text').value='';openTopic(currentTopic);
+ }catch(e){toast(e.message==='banned'?'Этот ник заблокирован':'Не получилось, попробуй ещё')}
+};
+$('back').onclick=()=>{$('topic-view').style.display='none';$('list-view').style.display='block';loadTopics()};
+$('nick').value=localStorage.getItem('forum_nick')||'';
+$('color').value=localStorage.getItem('forum_color')||'#35d05a';
+$('pin').value=localStorage.getItem('forum_pin')||'';
+renderMyAva();loadTopics();
+// снег
+(function(){const c=$('snow'),x=c.getContext('2d');let W,H,flakes=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1.1}))}rs();addEventListener('resize',rs);(function anim(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';flakes.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y/40)*.3;if(f.y>H){f.y=-5;f.x=Math.random()*W}});requestAnimationFrame(anim)})()})();
+</script>
+</body>
+</html>
