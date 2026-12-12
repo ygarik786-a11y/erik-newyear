@@ -18,8 +18,8 @@ a{color:#8fd3ff}
 h1{margin:8px 0 2px;font-size:34px;text-align:center;text-shadow:0 3px 18px rgba(0,0,0,.5)}
 .sub{text-align:center;color:var(--muted);margin:0 0 14px}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #34348a;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.hero{background:linear-gradient(120deg,#123a8f,#5b1b8f 55%,#0b6e3a);border:1px solid #6a6ae0;border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.45)}
-.hero h1{margin:0;font-size:38px;letter-spacing:.5px}
+.hero{background:linear-gradient(120deg,#123a8f,#5b1b8f 55%,#0b6e3a);border:1px solid #6a6ae0;border-radius:18px;padding:12px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.hero h1{margin:0;font-size:30px;letter-spacing:.5px}
 .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .stat{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:7px 12px;font-weight:900}
 .cat{margin:16px 0;border:1px solid #34348a;border-radius:16px;overflow:hidden;background:#10103e}
@@ -41,6 +41,7 @@ h1{margin:8px 0 2px;font-size:34px;text-align:center;text-shadow:0 3px 18px rgba
 .status{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45}
 .post-main{padding:12px;min-width:0}
 .post-head{color:var(--muted);font-size:13px;border-bottom:1px solid #2b2b78;padding-bottom:7px;margin-bottom:8px}
+#emoji-pick .btn{padding:5px 7px!important;font-size:19px}
 select{width:100%;background:var(--input);color:#fff;border:1px solid #3a3a96;border-radius:12px;padding:11px 12px;font-size:16px}
 @media(max-width:620px){.thead{display:none}.trow{grid-template-columns:40px 1fr 58px}.last{display:none}.post{grid-template-columns:86px 1fr}.userbox .ava{width:54px;height:54px;font-size:29px}.hero h1{font-size:31px}}
 .card h2{margin:0 0 10px;font-size:20px}
@@ -92,6 +93,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <div class="wrap">
 <div class="hero"><h1>💬 E.Y.L Forum</h1><p class="sub" style="color:#e6e8ff;margin:6px 0 0">Как 4PDA, только новогодний и наш 🎄 Без регистрации!</p><div class="stats"><span class="stat" id="stat-topics">Тем: …</span><span class="stat" id="stat-posts">Сообщений: …</span><span class="stat">🎅 Гость может писать</span></div></div>
 
+<div id="topics"><div class="empty">Загружаю форум…</div></div>
 <section class="card">
 <h2>👤 Ты на форуме</h2>
 <div class="profile">
@@ -122,7 +124,6 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <div class="kb-panel" id="kb-new-text"></div>
 </section>
 
-<div id="topics"><div class="empty">Загружаю форум…</div></div>
 </div>
 
 <div id="topic-view" style="display:none">
