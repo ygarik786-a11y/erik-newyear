@@ -38,6 +38,19 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 <div id="list-view">
 <input class="search" id="search" placeholder="🔍 Поиск тем">
 <div class="tabs"><button id="tab-all" class="active">Все</button><button id="tab-cats">Разделы</button></div>
+<section class="card" id="auth-card">
+<h2>👤 Мой профиль</h2><p class="meta">Зарегистрируйся — и сможешь писать на форуме</p>
+<div id="auth-form">
+<input id="auth-nick" maxlength="20" placeholder="Твой ник">
+<input id="auth-pass" type="password" placeholder="Пароль (от 4 символов)">
+<div class="emoji-row" id="emoji-pick"></div>
+<input id="auth-pin" placeholder="PIN админа — только для галочки ✓ (Erik)">
+<button class="btn gold" id="register">Зарегистрироваться</button>
+<button class="btn ghost" id="login">Я уже зарегистрирован — войти</button>
+<div class="err" id="auth-err"></div>
+</div>
+<div id="auth-done" class="hidden"><div class="ok" id="auth-who"></div><br><button class="btn ghost small" id="logout">Выйти</button></div>
+</section>
 <div class="cats" id="cats"></div>
 <div id="topics"><div class="empty">Загружаю форум…</div></div>
 </div>
@@ -51,19 +64,6 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 <div class="kolobki" id="kb-reply"></div>
 <button class="btn" id="reply-send">Отправить</button><div class="err" id="reply-err"></div></section>
 </div>
-<section class="card" id="auth-card">
-<h2>👤 Регистрация</h2>
-<div id="auth-form">
-<input id="auth-nick" maxlength="20" placeholder="Твой ник">
-<input id="auth-pass" type="password" placeholder="Пароль (от 4 символов)">
-<div class="emoji-row" id="emoji-pick"></div>
-<input id="auth-pin" placeholder="PIN админа — только для галочки ✓ (Erik)">
-<button class="btn gold" id="register">Зарегистрироваться</button>
-<button class="btn ghost" id="login">Я уже зарегистрирован — войти</button>
-<div class="err" id="auth-err"></div>
-</div>
-<div id="auth-done" class="hidden"><div class="ok" id="auth-who"></div><br><button class="btn ghost small" id="logout">Выйти</button></div>
-</section>
 <section class="card" id="new-card">
 <h2>✨ Новая тема</h2>
 <select id="new-cat"><option value="newyear">🎄 Новый год</option><option value="chat" selected>💬 Общение</option><option value="games">🎮 Игры</option><option value="tech">📱 Техника и телефоны</option><option value="movies">🎬 Сериалы и кино</option><option value="help">❓ Помощь</option></select>
