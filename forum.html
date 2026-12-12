@@ -122,7 +122,7 @@ $('tab-cats').onclick=()=>{$('tab-cats').classList.add('active');$('tab-all').cl
 const goNew=()=>$('new-card').scrollIntoView({behavior:'smooth'});$('plus').onclick=goNew;$('nav-new').onclick=goNew;
 $('nav-home').onclick=()=>scrollTo({top:0,behavior:'smooth'});$('nav-me').onclick=()=>$('auth-card').scrollIntoView({behavior:'smooth'});
 ['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{chosenEmoji=e;localStorage.setItem('forum_emoji',e)};$('emoji-pick').appendChild(b)});
-const KOL=['smile.gif','biggrin.gif','ded_moroz.gif','icq_hi.gif','lol.gif','cry.gif','heart.gif','kiss.gif','santa.gif','gamer.gif','meowth.gif','snoozer_likelinux_man.gif'];
+const KOL=['smile.gif','biggrin.gif','ded_moroz.gif','icq_hi.gif','lol.gif','heart.gif','kiss.gif','santa.gif','gamer.gif','meowth.gif','snoozer_likelinux_man.gif'];
 function fillKb(box,ta){box.innerHTML=KOL.map(k=>'<img src="'+KB+k+'" data-k="'+k+'">').join('');box.querySelectorAll('img').forEach(i=>i.onclick=()=>{ta.value+=' [kb:'+i.dataset.k+'] ';ta.focus()})}
 fillKb($('kb-new'),$('new-text'));fillKb($('kb-reply'),$('reply-text'));
 $('kb-btn-new').onclick=()=>$('kb-new').classList.toggle('open');$('kb-btn-reply').onclick=()=>$('kb-reply').classList.toggle('open');
