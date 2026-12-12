@@ -145,7 +145,7 @@ $('search').oninput=renderTopics;
 $('tab-all').onclick=()=>{filterCat='all';$('tab-all').classList.add('active');$('tab-cats').classList.remove('active');renderCats();renderTopics()};
 $('tab-cats').onclick=()=>{$('tab-cats').classList.add('active');$('tab-all').classList.remove('active')};
 const goNew=()=>$('new-card').scrollIntoView({behavior:'smooth'});$('plus').onclick=goNew;$('nav-new').onclick=goNew;
-$('nav-home').onclick=()=>{$('profile-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('list-view').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};$('nav-me').onclick=()=>{const u=me();if(!u){$('auth-card').scrollIntoView({behavior:'smooth'});return}
+$('nav-home').onclick=()=>{$('profile-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('list-view').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};$('nav-me').onclick=()=>{const u=me();if(u&&u.nick.toLowerCase()==='erik'&&u.avatar!=='erik1'&&u.avatar!=='erik2'){u.avatar='erik1';localStorage.setItem('forum_me',JSON.stringify(u))}if(!u){$('auth-card').scrollIntoView({behavior:'smooth'});return}
 $('list-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('profile-view').classList.remove('hidden');
 if(u.avatar==='erik1'||u.avatar==='erik2'){$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+u.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{$('profile-ava').textContent=u.avatar||'🎅'}$('profile-ava').style.background=colorFor(u.nick);
 $('profile-nick').innerHTML=nickHTML(u);$('profile-meta').textContent=u.admin?'👑 Создатель E.Y.L Forum':'Участник E.Y.L Forum';
