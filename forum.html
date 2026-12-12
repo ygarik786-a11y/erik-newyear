@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>💬 E.Y.L Forum — Новый год у Erik</title>
-<meta name="description" content="Новогодний E.Y.L Forum без регистрации: темы, ответы, своё фото с галочкой и смайлики-колобки из аськи.">
+<meta name="description" content="Новогодний E.Y.L Forum без регистрации: темы, ответы, смайлик-аватарку с галочкой и смайлики-колобки из аськи.">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#07072b;--card:#141444;--card2:#1b1b5c;--text:#fff;--muted:#b9b9e8;--accent:#35d05a;--gold:#ffd54a;--pink:#ff5a8a;--input:#0e0e38}
@@ -66,7 +66,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
 </nav>
 <div class="wrap">
 <h1>💬 E.Y.L Forum</h1>
-<p class="sub">Без регистрации! Напиши ник, поставь своё фото — и общайся 🎄</p>
+<p class="sub">Без регистрации! Напиши ник, выбери смайлик — и общайся 🎄</p>
 
 <section class="card">
 <h2>👤 Ты на форуме</h2>
@@ -75,13 +75,11 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <div class="fields">
 <input id="nick" maxlength="20" placeholder="Твой ник, например Erik">
 <div class="row">
-<label class="btn gold small" for="photo">📷 Моё фото</label>
-<input id="photo" type="file" accept="image/*" hidden>
+<span id="emoji-pick" style="display:flex;gap:4px;flex-wrap:wrap"></span>
 <input id="color" type="color" value="#35d05a" style="width:52px;height:42px;padding:3px" title="Цвет ника">
-<button class="btn ghost small" id="clear-photo" type="button">Убрать фото</button>
 </div>
 <input id="pin" type="password" maxlength="20" placeholder="PIN админа — только для галочки ✓ (Erik)">
-<div class="hint">Регистрации и пароля нет. Ник и фото хранятся в твоём телефоне и показываются рядом с твоими сообщениями. Галочка ✓ появится у Erik, если ввести PIN админа.</div>
+<div class="hint">Регистрации и пароля нет. Ник и смайлик хранятся в твоём телефоне и показываются рядом с твоими сообщениями. Фото нет — гиги не тратятся. Галочка ✓ появится у Erik, если ввести PIN админа.</div>
 </div>
 </div>
 </section>
@@ -132,10 +130,10 @@ const $=id=>document.getElementById(id);
 let currentTopic=null;
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3200)}
-function profile(){return{nick:($('nick').value.trim()||'Гость').slice(0,20),color:$('color').value,avatar:localStorage.getItem('forum_avatar')||'',pin:$('pin').value}}
+function profile(){return{nick:($('nick').value.trim()||'Гость').slice(0,20),color:$('color').value,avatar:localStorage.getItem('forum_emoji')||'🎅',pin:$('pin').value}}
 function saveProfile(){localStorage.setItem('forum_nick',$('nick').value);localStorage.setItem('forum_color',$('color').value);localStorage.setItem('forum_pin',$('pin').value);renderMyAva()}
-function renderMyAva(){const a=localStorage.getItem('forum_avatar');$('my-ava').innerHTML=a?'<img src="'+a+'" alt="">':'🎅'}
-function avaHTML(p){return '<div class="ava">'+(p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'🎅')+'</div>'}
+function renderMyAva(){$('my-ava').textContent=localStorage.getItem('forum_emoji')||'🎅'}
+function avaHTML(p){return '<div class="ava">'+esc(p.avatar&&p.avatar.length<=8?p.avatar:'🎅')+'</div>'}
 function nickHTML(p){return '<span class="nick" style="color:'+esc(p.color||'#35d05a')+'">'+esc(p.nick)+'</span>'+(p.admin?'<span class="check" title="Проверенный">✓</span>':'')}
 function textHTML(t){return esc(t).replace(/\[kb:([A-Za-z0-9_.-]+\.gif)\]/g,(m,n)=>'<img class="kb" src="'+KB_BASE+n+'" alt="колобок" loading="lazy">')}
 function when(ts){const d=new Date(ts*1000);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
@@ -163,17 +161,6 @@ function buildKb(target){
  panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ta=$(target);ta.value+=(ta.value&&!ta.value.endsWith(' ')?' ':'')+'[kb:'+b.dataset.kbName+'] ';ta.focus()});
 }
 document.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{const t=b.dataset.kb;buildKb(t);$('kb-'+t).classList.toggle('open')});
-$('photo').onchange=()=>{
- const f=$('photo').files[0];if(!f)return;
- const img=new Image();const url=URL.createObjectURL(f);
- img.onload=()=>{
-  const c=document.createElement('canvas');c.width=c.height=112;const x=c.getContext('2d');
-  const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,112,112);
-  localStorage.setItem('forum_avatar',c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(url);renderMyAva();toast('Фото поставлено 📷');
- };
- img.src=url;
-};
-$('clear-photo').onclick=()=>{localStorage.removeItem('forum_avatar');renderMyAva()};
 ['nick','color','pin'].forEach(id=>$(id).addEventListener('input',saveProfile));
 $('create-topic').onclick=async()=>{
  const title=$('new-title').value.trim(),text=$('new-text').value.trim();
@@ -192,6 +179,7 @@ $('back').onclick=()=>{$('topic-view').style.display='none';$('list-view').style
 $('nick').value=localStorage.getItem('forum_nick')||'';
 $('color').value=localStorage.getItem('forum_color')||'#35d05a';
 $('pin').value=localStorage.getItem('forum_pin')||'';
+['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙'].forEach(e=>{const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent=e;b.style.padding='7px 9px';b.onclick=()=>{localStorage.setItem('forum_emoji',e);renderMyAva()};$('emoji-pick').appendChild(b)});
 renderMyAva();loadTopics();
 // снег
 (function(){const c=$('snow'),x=c.getContext('2d');let W,H,flakes=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1.1}))}rs();addEventListener('resize',rs);(function anim(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';flakes.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y/40)*.3;if(f.y>H){f.y=-5;f.x=Math.random()*W}});requestAnimationFrame(anim)})()})();
