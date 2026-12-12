@@ -31,6 +31,11 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 .kolobki.open{display:flex}.kolobki img{width:36px;height:36px;cursor:pointer}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-10px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh)}}
 .err{color:#ff8a8a;min-height:20px}.ok{color:#7ee787}
+.ig-head{display:flex;gap:18px;align-items:center}.ig-ava{width:96px;height:96px;flex:0 0 96px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:#7d3cff;border:3px solid #333}
+.ig-stats{flex:1;display:flex;justify-content:space-around;text-align:center}.ig-stats b{display:block;font-size:20px}.ig-stats span{color:#98989f;font-size:14px}
+.ig-btns{display:flex;gap:8px;margin:14px 0}.ig-btns .btn{flex:1;margin:0}.hl{display:flex;gap:16px;overflow-x:auto;padding:8px 2px}.hl div{text-align:center;font-size:13px;color:#ddd}
+.hl i{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#1c1c1e;border:2px solid #444;font-size:29px;font-style:normal;margin-bottom:5px}
+.ig-tabs{display:flex;border-top:1px solid #26262a;margin-top:10px}.ig-tabs button{flex:1;background:none;border:0;color:#98989f;font-size:22px;padding:11px;cursor:pointer}.ig-tabs button.active{color:#fff;border-top:2px solid #fff}
 </style></head><body>
 <div class="snow" id="snow"></div>
 <main class="wrap">
@@ -66,13 +71,18 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 </div>
 <div id="profile-view" class="hidden">
 <button class="btn ghost small" id="profile-back">← Форум</button>
-<section class="card" style="text-align:center">
-<div id="profile-ava" style="width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:58px;margin:8px auto;background:#7d3cff"></div>
-<h2 id="profile-nick" style="margin:6px"></h2>
+<div class="ig-head"><div class="ig-ava" id="profile-ava"></div>
+<div class="ig-stats"><div><b id="st-topics">0</b><span>темы</span></div><div><b id="st-posts">0</b><span>сообщения</span></div><div><b id="st-views">0</b><span>просмотры</span></div></div></div>
+<h2 id="profile-nick" style="margin:12px 0 2px"></h2>
 <div class="meta" id="profile-meta"></div>
-<div style="display:flex;gap:8px;justify-content:center;margin-top:14px"><span class="pill" id="profile-topics">Тем: 0</span><span class="pill" id="profile-posts">Сообщений: 0</span></div>
-</section>
-<h2>📝 Мои темы</h2><div id="my-topics"></div>
+<p id="profile-bio" style="margin:8px 0;white-space:pre-wrap"></p>
+<div class="ig-btns"><button class="btn" id="edit-profile">Редактировать</button><button class="btn ghost" id="share-profile">Поделиться</button></div>
+<div id="edit-box" class="hidden"><textarea id="bio-input" maxlength="160" placeholder="О себе… например: Создатель E.Y.L 🎄"></textarea>
+<div class="emoji-row" id="emoji-pick2"></div>
+<button class="btn gold" id="save-profile">Сохранить</button><div class="err" id="profile-err"></div></div>
+<div class="hl" id="profile-hl"></div>
+<div class="ig-tabs"><button class="active">▦</button><button id="ig-msg-tab">💬</button></div>
+<div id="my-topics"></div>
 </div>
 <section class="card" id="new-card">
 <h2>✨ Новая тема</h2>
@@ -134,8 +144,8 @@ $('nav-home').onclick=()=>{$('profile-view').classList.add('hidden');$('topic-vi
 $('list-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('profile-view').classList.remove('hidden');
 $('profile-ava').textContent=u.avatar||'🎅';$('profile-ava').style.background=colorFor(u.nick);
 $('profile-nick').innerHTML=nickHTML(u);$('profile-meta').textContent=u.admin?'👑 Создатель E.Y.L Forum':'Участник E.Y.L Forum';
-const mine=topics.filter(x=>x.nick===u.nick);$('profile-topics').textContent='Тем: '+mine.length;
-$('profile-posts').textContent='Сообщений: '+mine.reduce((a,x)=>a+(x.posts||0),0);
+const mine=topics.filter(x=>x.nick===u.nick);$('st-topics').textContent=mine.length;
+$('st-posts').textContent=mine.reduce((a,x)=>a+(x.posts||0),0);$('st-views').textContent=mine.reduce((a,x)=>a+(x.views||0),0);$('profile-bio').textContent=u.bio||'';$('bio-input').value=u.bio||'';$('profile-hl').innerHTML=CATS.slice(1).map(c=>'<div><i>'+c[1]+'</i>'+c[2]+'</div>').join('');
 $('my-topics').innerHTML=mine.length?mine.map(x=>'<div class="row" data-id="'+x.id+'">'+avaHTML(x)+'<div class="row-main"><div class="row-title">'+esc(x.title)+'</div><div class="row-sub">'+(CATNAME[x.category]||'')+' · 👁 '+(x.views||0)+'</div></div></div>').join(''):'<div class="empty">Ты ещё не создавал тем ✨</div>';
 document.querySelectorAll('#my-topics .row').forEach(e=>e.onclick=()=>{$('profile-view').classList.add('hidden');openTopic(+e.dataset.id)});
 scrollTo(0,0)};
@@ -146,5 +156,10 @@ function fillKb(box,ta){box.innerHTML=KOL.map(k=>'<img src="'+KB+k+'" data-k="'+
 fillKb($('kb-new'),$('new-text'));fillKb($('kb-reply'),$('reply-text'));
 $('kb-btn-new').onclick=()=>$('kb-new').classList.toggle('open');$('kb-btn-reply').onclick=()=>$('kb-reply').classList.toggle('open');
 for(let i=0;i<28;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.opacity=.25+Math.random()*.6;f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*10)+'s';$('snow').appendChild(f)}
+$('edit-profile').onclick=()=>$('edit-box').classList.toggle('hidden');
+$('share-profile').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share-profile').textContent='Ссылка скопирована ✓'}catch(e){}};
+$('save-profile').onclick=async()=>{try{const d=await api('/api/forum/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:me().token,bio:$('bio-input').value.trim(),avatar:chosenEmoji})});
+const u=me();u.bio=d.bio;u.avatar=d.avatar;localStorage.setItem('forum_me',JSON.stringify(u));$('profile-bio').textContent=d.bio;$('profile-ava').textContent=d.avatar;$('edit-box').classList.add('hidden')}catch(e){$('profile-err').textContent=e.message}};
+['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙','😂','😍','🤩','🥳','🦊','🐻','🐼','🦄','👻','🤖'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{chosenEmoji=e;$('profile-ava').textContent=e};$('emoji-pick2').appendChild(b)});
 renderCats();renderAuth();loadTopics();
 </script></body></html>
