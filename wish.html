@@ -37,9 +37,14 @@ input[type=text]:focus{outline:none;border-color:#ffd54f}
 .footer{color:#666;margin-top:36px;font-size:.9em}
 .footer a{color:#9db2e0}
 </style>
-</head>
+<style id="pretty-nav">
+.topnav{position:sticky;top:0;z-index:50;display:flex;justify-content:center;gap:8px;padding:12px 10px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(10,10,60,.92),rgba(60,10,90,.92),rgba(0,70,40,.92));backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,213,74,.45);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.topnav a{flex:1 1 118px;max-width:168px;text-align:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff!important;text-decoration:none;padding:11px 8px;border-radius:999px;font-size:15px;font-weight:800;white-space:nowrap;transition:all .25s}
+.topnav a:hover{background:linear-gradient(90deg,#ffb300,#ff5a8a);color:#111!important;transform:translateY(-1px)}
+@media(max-width:640px){.topnav a{flex:1 1 30%;font-size:14px;padding:10px 4px}}
+</style></head>
 <body>
-<nav class="topnav"><a href="/">🏠 Главная</a><a href="/countdown.html">⏳ Отсчёты</a><a href="/advent.html">🎁 Календарь</a><a href="/wish.html" class="active">🎅 Желание</a><a href="https://ygarik786-a11y.github.io/eyl-games/">🎮 Игры</a><a href="/rooms.html">🎙 Комнаты</a><a href="https://eriksocial.alwaysdata.net">🌐 E.Y.L</a></nav>
+<nav class="topnav"><a href="/">🏠 Главная</a><a href="/countdown.html">⏳ Отсчёты</a><a href="/advent.html">🎁 Календарь</a><a href="/wish.html">🎅 Желание</a><a href="https://ygarik786-a11y.github.io/eyl-games/">🎮 Игры</a><a href="/rooms.html">🎙 Комнаты</a><a href="https://eriksocial.alwaysdata.net">🌐 E.Y.L</a></nav>
 <canvas class="snow" id="snow"></canvas>
 <div class="container">
   <h1>🎅 Желание Деду Морозу</h1>
