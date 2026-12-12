@@ -71,7 +71,7 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 </div>
 <div id="profile-view" class="hidden">
 <button class="btn ghost small" id="profile-back">← Форум</button>
-<div class="ig-head"><div class="ig-ava" id="profile-ava"></div>
+<div class="ig-head"><div class="ig-ava" id="profile-ava" title="Листай аву 👉"></div>
 <div class="ig-stats"><div><b id="st-topics">0</b><span>темы</span></div><div><b id="st-posts">0</b><span>сообщения</span></div><div><b id="st-views">0</b><span>просмотры</span></div></div></div>
 <div id="erik-gallery" class="hidden" style="margin-top:14px">
 <div id="gallery-track" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
@@ -168,5 +168,14 @@ $('share-profile').onclick=async()=>{try{await navigator.clipboard.writeText(loc
 $('save-profile').onclick=async()=>{try{const d=await api('/api/forum/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:me().token,bio:$('bio-input').value.trim(),avatar:chosenEmoji})});
 const u=me();u.bio=d.bio;u.avatar=d.avatar;if(d.token)u.token=d.token;localStorage.setItem('forum_me',JSON.stringify(u));$('profile-bio').textContent=d.bio;if(d.avatar==='erik1'||d.avatar==='erik2'){$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+d.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{$('profile-ava').textContent=d.avatar}$('edit-box').classList.add('hidden')}catch(e){$('profile-err').textContent='Нажми «Выйти» наверху и войди ещё раз — и всё сохранится'}};
 ['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙','😂','😍','🤩','🥳','🦊','🐻','🐼','🦄','👻','🤖'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{chosenEmoji=e;$('profile-ava').textContent=e};$('emoji-pick2').appendChild(b)});
+let avaX=null;
+$('profile-ava').addEventListener('touchstart',e=>{avaX=e.touches[0].clientX},{passive:true});
+$('profile-ava').addEventListener('touchend',e=>{if(avaX===null)return;const dx=e.changedTouches[0].clientX-avaX;avaX=null;if(Math.abs(dx)>24)cycleAva()});
+$('profile-ava').onclick=()=>cycleAva();
+async function cycleAva(){const u=me();if(!u||u.nick.toLowerCase()!=='erik')return;
+const next=u.avatar==='erik1'?'erik2':'erik1';chosenEmoji=next;
+$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+next.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+try{const d=await api('/api/forum/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:u.token,bio:u.bio||'',avatar:next})});
+u.avatar=next;if(d.token)u.token=d.token;localStorage.setItem('forum_me',JSON.stringify(u))}catch(e){}}
 renderCats();renderAuth();loadTopics();
 </script></body></html>
