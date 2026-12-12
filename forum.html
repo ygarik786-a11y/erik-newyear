@@ -1,220 +1,131 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💬 E.Y.L Forum — Новый год у Erik</title>
-<meta name="description" content="Новогодний E.Y.L Forum без регистрации: темы, ответы, смайлик-аватарку с галочкой и смайлики-колобки из аськи.">
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💬 E.Y.L Forum</title>
 <style>
-*{box-sizing:border-box}
-:root{--bg:#07072b;--card:#141444;--card2:#1b1b5c;--text:#fff;--muted:#b9b9e8;--accent:#35d05a;--gold:#ffd54a;--pink:#ff5a8a;--input:#0e0e38}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -100px,#2b2b8f,var(--bg));color:var(--text);min-height:100vh}
-a{color:#8fd3ff}
-.topnav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px;background:rgba(7,7,43,.92);backdrop-filter:blur(8px);scrollbar-width:none}
-.topnav::-webkit-scrollbar{display:none}
-.topnav a{flex:0 0 auto;color:#fff;text-decoration:none;background:var(--card2);border:1px solid #34348a;padding:8px 12px;border-radius:999px;font-weight:700;font-size:14px}
-.topnav a.active{background:var(--accent);color:#062b12}
-.wrap{max-width:860px;margin:0 auto;padding:14px 12px 40px;position:relative;z-index:2}
-h1{margin:8px 0 2px;font-size:34px;text-align:center;text-shadow:0 3px 18px rgba(0,0,0,.5)}
-.sub{text-align:center;color:var(--muted);margin:0 0 14px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #34348a;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.hero{background:linear-gradient(120deg,#123a8f,#5b1b8f 55%,#0b6e3a);border:1px solid #6a6ae0;border-radius:18px;padding:12px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.45)}
-.hero h1{margin:0;font-size:30px;letter-spacing:.5px}
-.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.stat{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:7px 12px;font-weight:900}
-.cat{margin:16px 0;border:1px solid #34348a;border-radius:16px;overflow:hidden;background:#10103e}
-.cat-head{display:flex;gap:10px;align-items:center;padding:12px 14px;background:linear-gradient(90deg,#1d3fae,#3d1d8f);font-weight:900;font-size:18px}
-.cat-head small{display:block;font-weight:600;color:#cfd4ff;font-size:13px}
-.thead{display:grid;grid-template-columns:1fr 74px 110px;gap:8px;padding:7px 14px;background:#0b0b34;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase}
-.trow{display:grid;grid-template-columns:44px 1fr 74px 110px;gap:9px;align-items:center;padding:11px 14px;border-top:1px solid #26266e;cursor:pointer}
-.trow:hover{background:rgba(255,255,255,.055)}
-.ticon{width:42px;height:42px;border-radius:12px;background:#23236e;display:grid;place-items:center;font-size:23px}
-.pinned{background:rgba(255,213,74,.08)}
-.pin{color:var(--gold);font-weight:900;font-size:12px}
-.nums{text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
-.nums b{color:#fff;font-size:16px}
-.last{color:var(--muted);font-size:13px;line-height:1.45;word-break:break-word}
-.crumbs{color:var(--muted);font-size:14px;margin:10px 2px}
-.post{display:grid;grid-template-columns:118px 1fr;gap:0;padding:0;border:1px solid #2b2b78;border-radius:14px;overflow:hidden;margin:10px 0;background:rgba(255,255,255,.035)}
-.userbox{background:#0d0d3a;padding:13px 8px;text-align:center;border-right:1px solid #2b2b78}
-.userbox .ava{width:68px;height:68px;margin:0 auto 7px;font-size:36px}
-.status{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45}
-.post-main{padding:12px;min-width:0}
-.post-head{color:var(--muted);font-size:13px;border-bottom:1px solid #2b2b78;padding-bottom:7px;margin-bottom:8px}
-#emoji-pick .btn{padding:5px 7px!important;font-size:19px}
-select{width:100%;background:var(--input);color:#fff;border:1px solid #3a3a96;border-radius:12px;padding:11px 12px;font-size:16px}
-@media(max-width:620px){.thead{display:none}.trow{grid-template-columns:40px 1fr 58px}.last{display:none}.post{grid-template-columns:86px 1fr}.userbox .ava{width:54px;height:54px;font-size:29px}.hero h1{font-size:31px}}
-.card h2{margin:0 0 10px;font-size:20px}
-.profile{display:flex;gap:12px;align-items:center}
-.ava{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#23236e;border:3px solid var(--gold);flex:0 0 auto;display:grid;place-items:center;font-size:34px;overflow:hidden}
-.ava img{width:100%;height:100%;object-fit:cover}
-.fields{flex:1;min-width:0;display:grid;gap:8px}
-input,textarea{width:100%;background:var(--input);color:#fff;border:1px solid #3a3a96;border-radius:12px;padding:11px 12px;font-size:16px;outline:none}
-input:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:76px;resize:vertical}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{background:var(--accent);color:#062b12;border:0;border-radius:999px;padding:11px 18px;font-weight:900;font-size:16px;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn.gold{background:var(--gold);color:#4a3200}
-.btn.ghost{background:#23236e;color:#fff;border:1px solid #3a3a96}
-.btn.small{padding:8px 13px;font-size:14px}
-.hint{color:var(--muted);font-size:13px;line-height:1.45}
-.check{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:12px;font-weight:900;vertical-align:-3px;margin-left:4px}
-.topic{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid #30307f;background:rgba(255,255,255,.045);border-radius:16px;margin:9px 0;cursor:pointer}
-.topic:active{background:rgba(255,255,255,.09)}
-.topic .ava{width:52px;height:52px;border-width:2px;font-size:24px}
-.topic-title{font-weight:900;font-size:17px;line-height:1.25;word-break:break-word}
-.meta{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.45}
-.badge{background:var(--gold);color:#4a3200;border-radius:999px;padding:2px 8px;font-weight:900;font-size:12px}
-.post{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid #2b2b78}
-.post:last-child{border-bottom:0}
-.post .ava{width:54px;height:54px;border-width:2px;font-size:25px}
-.post-body{flex:1;min-width:0}
-.nick{font-weight:900;word-break:break-word}
-.text{white-space:pre-wrap;word-break:break-word;line-height:1.5;margin-top:4px}
-.text img.kb{width:42px;height:42px;object-fit:contain;vertical-align:middle;margin:1px}
-.kb-panel{display:none;margin-top:10px;background:#0b0b34;border:1px solid #34348a;border-radius:16px;padding:10px}
-.kb-panel.open{display:block}
-.kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-height:300px;overflow:auto}
-.kb-grid button{background:rgba(255,255,255,.06);border:1px solid #2d2d7d;border-radius:12px;padding:5px;cursor:pointer}
-.kb-grid img{width:42px;height:42px;object-fit:contain;display:block;margin:auto}
-.empty{text-align:center;color:var(--muted);padding:22px}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#11113f;border:1px solid var(--gold);color:#fff;padding:11px 16px;border-radius:999px;z-index:50;display:none;max-width:92vw;text-align:center;font-weight:800}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
-footer{text-align:center;color:var(--muted);padding:20px}
-@media(max-width:560px){h1{font-size:29px}.profile{align-items:flex-start}.ava{width:64px;height:64px}.card{padding:12px}}
-</style>
-</head>
-<body>
-<canvas class="snow" id="snow"></canvas>
-<nav class="topnav">
-<a href="/">🏠 Главная</a><a href="/countdown.html">⏳ Отсчёты</a><a href="/advent.html">🎁 Календарь</a><a href="/wish.html">🎅 Желание</a><a href="/forum.html" class="active">💬 E.Y.L Forum</a><a href="/rooms.html">🎙 Комнаты</a><a href="https://eriksocial.alwaysdata.net">🌐 E.Y.L</a>
-</nav>
-<div class="wrap">
-<div class="hero"><h1>💬 E.Y.L Forum</h1><p class="sub" style="color:#e6e8ff;margin:6px 0 0">Как 4PDA, только новогодний и наш 🎄 Без регистрации!</p><div class="stats"><span class="stat" id="stat-topics">Тем: …</span><span class="stat" id="stat-posts">Сообщений: …</span><span class="stat">🎅 Гость может писать</span></div></div>
-
-<div id="topics"><div class="empty">Загружаю форум…</div></div>
-<section class="card">
-<h2>👤 Ты на форуме</h2>
-<div class="profile">
-<div class="ava" id="my-ava">🎅</div>
-<div class="fields">
-<input id="nick" maxlength="20" placeholder="Твой ник, например Erik">
-<div class="row">
-<span id="emoji-pick" style="display:flex;gap:4px;flex-wrap:wrap"></span>
-<input id="color" type="color" value="#35d05a" style="width:52px;height:42px;padding:3px" title="Цвет ника">
-</div>
-<input id="pin" type="password" maxlength="20" placeholder="PIN админа — только для галочки ✓ (Erik)">
-<div class="hint">Регистрации и пароля нет. Ник и смайлик хранятся в твоём телефоне и показываются рядом с твоими сообщениями. Фото нет — гиги не тратятся. Галочка ✓ появится у Erik, если ввести PIN админа.</div>
-</div>
-</div>
-</section>
-
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding-bottom:86px}
+a{color:#8ab4ff}.wrap{max-width:760px;margin:0 auto;padding:10px 12px;position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}.pill{background:#1c1c1e;border-radius:999px;padding:9px 16px;font-weight:800}
+.top .pill.main{margin:0 auto;font-size:19px}.iconbtn{width:42px;height:42px;border-radius:50%;background:#1c1c1e;border:0;color:#fff;font-size:21px;cursor:pointer}
+.search{width:100%;background:#1c1c1e;border:0;border-radius:999px;color:#fff;padding:13px 18px;font-size:16px;outline:none}
+.tabs{display:flex;background:#1c1c1e;border-radius:999px;padding:4px;margin:12px 0}.tabs button{flex:1;border:0;background:transparent;color:#aaa;padding:10px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer}.tabs button.active{background:#636366;color:#fff}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.catitem{text-align:center;min-width:66px;cursor:pointer;color:#ddd;font-size:13px}
+.catcircle{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:29px;margin:0 auto 5px;border:3px solid #7d3cff;background:#222}
+.row{display:flex;gap:13px;align-items:center;padding:12px 4px;border-bottom:1px solid #1c1c1e;cursor:pointer}
+.ava{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900;position:relative}
+.online{position:absolute;right:1px;bottom:3px;width:15px;height:15px;border-radius:50%;background:#30d158;border:3px solid #000}
+.row-main{flex:1;min-width:0}.row-title{font-weight:850;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-sub{color:#98989f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.row-side{text-align:right;color:#98989f;font-size:14px}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#7d3cff;font-weight:900;margin-top:5px}
+.check{color:#8ab4ff}.pin{color:#ffd54a;font-size:13px;font-weight:900}
+.card{background:#141416;border:1px solid #26262a;border-radius:22px;padding:16px;margin:14px 0}.card h2{margin:0 0 12px}
+input,textarea,select{width:100%;background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:14px;padding:13px;font-size:16px;margin:6px 0;outline:none}
+textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:900;font-size:16px;cursor:pointer;background:#7d3cff;color:#fff;margin:4px 4px 4px 0}
+.btn.ghost{background:#26262a}.btn.gold{background:linear-gradient(90deg,#ffb300,#ff5a8a);color:#111}.btn.small{padding:9px 13px;font-size:15px}
+.emoji-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.emoji-row button{background:#26262a;border:0;border-radius:50%;width:44px;height:44px;font-size:23px;cursor:pointer}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(680px,calc(100% - 24px));background:rgba(28,28,30,.96);border:1px solid #333;border-radius:999px;display:flex;justify-content:space-around;padding:9px;z-index:20}
+.bottom button{background:transparent;border:0;color:#aaa;font-size:24px;cursor:pointer;padding:6px 14px;border-radius:999px}.bottom button.active{background:#3a3a3c;color:#fff}
+.post{display:flex;gap:11px;margin:14px 0}.post .ava{width:48px;height:48px;flex-basis:48px;font-size:23px}
+.bubble{background:#1c1c1e;border-radius:20px;padding:11px 14px;max-width:86%}.bubble .text{white-space:pre-wrap;word-break:break-word;line-height:1.5;margin-top:4px}
+.meta{color:#98989f;font-size:13px}.empty{text-align:center;color:#98989f;padding:28px}.hidden{display:none!important}
+.kb{width:28px;height:28px;vertical-align:-7px}.kolobki{display:none;flex-wrap:wrap;gap:7px;background:#1c1c1e;border-radius:16px;padding:10px;margin:8px 0}
+.kolobki.open{display:flex}.kolobki img{width:36px;height:36px;cursor:pointer}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-10px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh)}}
+.err{color:#ff8a8a;min-height:20px}.ok{color:#7ee787}
+</style></head><body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+<div class="top"><span class="pill" id="me-pill">Гость</span><span class="pill main">E.Y.L Forum</span><button class="iconbtn" id="plus">＋</button></div>
 <div id="list-view">
-<section class="card">
-<h2>✨ Новая тема</h2>
-<select id="new-cat"><option value="newyear">🎄 Новый год</option><option value="chat" selected>💬 Общение</option><option value="games">🎮 Игры</option><option value="tech">📱 Техника и телефоны</option><option value="movies">🎬 Сериалы и кино</option><option value="help">❓ Помощь</option></select><div style="height:8px"></div>
-<input id="new-title" maxlength="90" placeholder="Название темы">
-<div style="height:8px"></div>
-<textarea id="new-text" maxlength="1500" placeholder="Напиши первое сообщение..."></textarea>
-<div class="row" style="margin-top:10px">
-<button class="btn" id="create-topic">Создать тему 🎄</button>
-<button class="btn ghost" data-kb="new-text">🟡 Смайлики из аськи</button>
+<input class="search" id="search" placeholder="🔍 Поиск тем">
+<div class="tabs"><button id="tab-all" class="active">Все</button><button id="tab-cats">Разделы</button></div>
+<div class="cats" id="cats"></div>
+<div id="topics"><div class="empty">Загружаю форум…</div></div>
 </div>
-<div class="kb-panel" id="kb-new-text"></div>
-</section>
-
-</div>
-
-<div id="topic-view" style="display:none">
-<div class="crumbs"><a href="#" id="back">E.Y.L Forum</a> › <span id="crumb-cat">Тема</span></div>
-<section class="card">
-<h2 id="topic-title"></h2>
+<div id="topic-view" class="hidden">
+<button class="btn ghost small" id="back">← Все темы</button>
+<h2 id="topic-title"></h2><div class="meta" id="topic-meta"></div>
 <div id="posts"></div>
+<section class="card"><h2>✍️ Ответить</h2>
+<textarea id="reply-text" placeholder="Напиши сообщение…"></textarea>
+<button class="btn ghost small" id="kb-btn-reply" type="button">🟡 Смайлики из аськи</button>
+<div class="kolobki" id="kb-reply"></div>
+<button class="btn" id="reply-send">Отправить</button><div class="err" id="reply-err"></div></section>
+</div>
+<section class="card" id="auth-card">
+<h2>👤 Регистрация</h2>
+<div id="auth-form">
+<input id="auth-nick" maxlength="20" placeholder="Твой ник">
+<input id="auth-pass" type="password" placeholder="Пароль (от 4 символов)">
+<div class="emoji-row" id="emoji-pick"></div>
+<input id="auth-pin" placeholder="PIN админа — только для галочки ✓ (Erik)">
+<button class="btn gold" id="register">Зарегистрироваться</button>
+<button class="btn ghost" id="login">Я уже зарегистрирован — войти</button>
+<div class="err" id="auth-err"></div>
+</div>
+<div id="auth-done" class="hidden"><div class="ok" id="auth-who"></div><br><button class="btn ghost small" id="logout">Выйти</button></div>
 </section>
-<section class="card">
-<h2>💬 Ответить</h2>
-<textarea id="reply-text" maxlength="1500" placeholder="Напиши ответ..."></textarea>
-<div class="row" style="margin-top:10px">
-<button class="btn" id="send-reply">Отправить</button>
-<button class="btn ghost" data-kb="reply-text">🟡 Смайлики из аськи</button>
-</div>
-<div class="kb-panel" id="kb-reply-text"></div>
+<section class="card" id="new-card">
+<h2>✨ Новая тема</h2>
+<select id="new-cat"><option value="newyear">🎄 Новый год</option><option value="chat" selected>💬 Общение</option><option value="games">🎮 Игры</option><option value="tech">📱 Техника и телефоны</option><option value="movies">🎬 Сериалы и кино</option><option value="help">❓ Помощь</option></select>
+<input id="new-title" maxlength="90" placeholder="Название темы">
+<textarea id="new-text" placeholder="Первое сообщение…"></textarea>
+<button class="btn ghost small" id="kb-btn-new" type="button">🟡 Смайлики из аськи</button>
+<div class="kolobki" id="kb-new"></div>
+<button class="btn" id="create">Создать тему</button><div class="err" id="new-err"></div>
 </section>
-</div>
-</div>
-<footer>🎄 E.Y.L Forum © 2026 · <a href="/">На главную</a></footer>
-<div class="toast" id="toast"></div>
+</main>
+<nav class="bottom"><button id="nav-home" class="active">👥</button><button id="nav-new">✏️</button><button id="nav-me">👤</button></nav>
 <script>
-const API='https://eriktalk-api.onrender.com';
-const KB_BASE='https://eriksocial.alwaysdata.net/static/kolobki/';
-const KOLOBKI=['smile.gif','biggrin.gif','lol.gif','rofl.gif','haha.gif','wink.gif','blush.gif','cool.gif','good.gif','clapping.gif','dance.gif','dance2.gif','party.gif','ded_moroz.gif','santa.gif','icq_hi.gif','hi.gif','bye.gif','kiss.gif','kiss3.gif','air_kiss.gif','heart.gif','give_heart.gif','give_rose.gif','girl_in_love.gif','man_in_love.gif','flirt.gif','girl_flirt.gif','angel.gif','girl_angel.gif','diablo.gif','crazy.gif','wacko.gif','shok.gif','mad.gif','angry2.gif','sad.gif','cry2.gif','boredom.gif','snoozer_likelinux_man.gif','coffee.gif','drinks.gif','music.gif','gamer.gif','gamer1.gif','friends.gif','greeting.gif','congratulate.gif','d_birthday.gif','fire.gif','bomb.gif','box.gif','chicken.gif','dog.gif','meowth.gif','bee.gif','bird.gif','pig_ball.gif','pooh.gif','preved.gif','JC-LOL.gif','JC-ROFL.gif','JC_clap.gif','JC_dance.gif','JC_coffee.gif','JC_cheers.gif','Cherna-cat.gif','Cherna-dancee.gif','Cherna-champagne.gif','Cherna-ua.gif','connie_mini_cool.gif','connie_mini_dance-1.gif','connie_mini_girlwinky.gif','connie_mini_boywinky.gif'];
-const $=id=>document.getElementById(id);
-let currentTopic=null;
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3200)}
-function profile(){return{nick:($('nick').value.trim()||'Гость').slice(0,20),color:$('color').value,avatar:localStorage.getItem('forum_emoji')||'🎅',pin:$('pin').value}}
-function saveProfile(){localStorage.setItem('forum_nick',$('nick').value);localStorage.setItem('forum_color',$('color').value);localStorage.setItem('forum_pin',$('pin').value);renderMyAva()}
-function renderMyAva(){$('my-ava').textContent=localStorage.getItem('forum_emoji')||'🎅'}
-function avaHTML(p){return '<div class="ava">'+esc(p.avatar&&p.avatar.length<=8?p.avatar:'🎅')+'</div>'}
-function nickHTML(p){return '<span class="nick" style="color:'+esc(p.color||'#35d05a')+'">'+esc(p.nick)+'</span>'+(p.admin?'<span class="check" title="Проверенный">✓</span>':'')}
-function textHTML(t){return esc(t).replace(/\[kb:([A-Za-z0-9_.-]+\.gif)\]/g,(m,n)=>'<img class="kb" src="'+KB_BASE+n+'" alt="колобок" loading="lazy">')}
-function when(ts){const d=new Date(ts*1000);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
-async function api(path,opts){const r=await fetch(API+path,opts);let d=null;try{d=await r.json()}catch(e){}if(!r.ok)throw new Error((d&&d.error)||r.status);return d}
-const CATS=[['newyear','🎄','Новый год','Ёлка, подарки, поздравления и праздники'],['chat','💬','Общение','Болталка обо всём на свете'],['games','🎮','Игры','Денди, Сега, GTA и наши игры'],['tech','📱','Техника и телефоны','Телефоны, приставки, компьютеры'],['movies','🎬','Сериалы и кино','Что посмотреть вечером'],['help','❓','Помощь','Вопросы и помощь друг другу']];
+const API='https://eriktalk-api.onrender.com',KB='https://eriksocial.alwaysdata.net/static/kolobki/';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=[['all','💬','Все'],['newyear','🎄','Новый год'],['chat','💬','Общение'],['games','🎮','Игры'],['tech','📱','Техника'],['movies','🎬','Кино'],['help','❓','Помощь']];
 const CATNAME=Object.fromEntries(CATS.map(c=>[c[0],c[1]+' '+c[2]]));
-async function loadTopics(){
- try{
-  const topics=await api('/api/forum/topics');
-  $('stat-topics').textContent='Тем: '+topics.length;
-  $('stat-posts').textContent='Сообщений: '+topics.reduce((a,t)=>a+(t.posts||0),0);
-  $('topics').innerHTML=CATS.map(([key,icon,name,desc])=>{
-   const list=topics.filter(t=>(t.category||'chat')===key);
-   return '<section class="cat"><div class="cat-head"><span style="font-size:27px">'+icon+'</span><span>'+name+'<small>'+desc+'</small></span><span style="margin-left:auto" class="badge">'+list.length+' тем</span></div>'
-   +'<div class="thead"><span>Тема</span><span style="text-align:center">Ответы</span><span>Последнее</span></div>'
-   +(list.length?list.map(t=>'<div class="trow'+(t.pinned?' pinned':'')+'" data-id="'+t.id+'"><div class="ticon">'+(t.pinned?'📌':esc(t.avatar&&t.avatar.length<=8?t.avatar:'💬'))+'</div><div style="min-width:0">'+(t.pinned?'<div class="pin">📌 Закреплено</div>':'')+'<div class="topic-title">'+esc(t.title)+'</div><div class="meta">Автор: '+nickHTML(t)+' · 👁 '+(t.views||0)+'</div></div><div class="nums"><b>'+Math.max(0,(t.posts||1)-1)+'</b><br>ответов</div><div class="last">'+esc(t.last_nick)+'<br>'+when(t.updated)+'</div></div>').join('')
-     :'<div class="empty">Пока пусто — создай первую тему ✨</div>')
-   +'</section>';
-  }).join('');
-  document.querySelectorAll('.trow').forEach(e=>e.onclick=()=>openTopic(+e.dataset.id));
- }catch(e){$('topics').innerHTML='<div class="empty">Форум просыпается, подожди минутку и обнови страницу 🎄</div>'}
-}
-async function openTopic(id){
- try{
-  const d=await api('/api/forum/topics/'+id);currentTopic=id;
-  $('topic-title').textContent=d.topic.title;$('crumb-cat').textContent=(CATNAME[d.topic.category]||'Тема')+' · 👁 '+(d.topic.views||0);
-  $('posts').innerHTML=d.posts.map((p,i)=>'<div class="post"><div class="userbox">'+avaHTML(p)+nickHTML(p)+'<div class="status">'+(p.admin?'👑 Создатель':'🎅 Гость')+'<br>сообщение '+(i+1)+'</div></div><div class="post-main"><div class="post-head">'+when(p.ts)+' · #'+(i+1)+'</div><div class="text">'+textHTML(p.text)+'</div></div></div>').join('');
-  $('list-view').style.display='none';$('topic-view').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
- }catch(e){toast('Не получилось открыть тему')}
-}
-function buildKb(target){
- const panel=$('kb-'+target);if(panel.dataset.built)return;panel.dataset.built='1';
- panel.innerHTML='<div class="hint" style="margin-bottom:8px">Нажми колобка — он вставится в сообщение 🟡</div><div class="kb-grid">'+KOLOBKI.map(n=>'<button type="button" data-kb-name="'+n+'"><img src="'+KB_BASE+n+'" alt="" loading="lazy"></button>').join('')+'</div>';
- panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ta=$(target);ta.value+=(ta.value&&!ta.value.endsWith(' ')?' ':'')+'[kb:'+b.dataset.kbName+'] ';ta.focus()});
-}
-document.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{const t=b.dataset.kb;buildKb(t);$('kb-'+t).classList.toggle('open')});
-['nick','color','pin'].forEach(id=>$(id).addEventListener('input',saveProfile));
-$('create-topic').onclick=async()=>{
- const title=$('new-title').value.trim(),text=$('new-text').value.trim();
- if(!title||!text)return toast('Напиши название и сообщение');
- try{const d=await api('/api/forum/topics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...profile(),title,text,category:$('new-cat').value})});
- $('new-title').value='';$('new-text').value='';toast(d.admin?'Тема создана, галочка ✓ у тебя!':'Тема создана 🎄');await loadTopics();openTopic(d.id);
- }catch(e){toast(e.message==='banned'?'Этот ник заблокирован':'Не получилось, попробуй ещё')}
-};
-$('send-reply').onclick=async()=>{
- const text=$('reply-text').value.trim();if(!text)return toast('Напиши ответ');
- try{await api('/api/forum/topics/'+currentTopic+'/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...profile(),text})});
- $('reply-text').value='';openTopic(currentTopic);
- }catch(e){toast(e.message==='banned'?'Этот ник заблокирован':'Не получилось, попробуй ещё')}
-};
-$('back').onclick=e=>{e.preventDefault();$('topic-view').style.display='none';$('list-view').style.display='block';loadTopics()};
-$('nick').value=localStorage.getItem('forum_nick')||'';
-$('color').value=localStorage.getItem('forum_color')||'#35d05a';
-$('pin').value=localStorage.getItem('forum_pin')||'';
-['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙'].forEach(e=>{const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent=e;b.style.padding='7px 9px';b.onclick=()=>{localStorage.setItem('forum_emoji',e);renderMyAva()};$('emoji-pick').appendChild(b)});
-renderMyAva();loadTopics();
-// снег
-(function(){const c=$('snow'),x=c.getContext('2d');let W,H,flakes=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1.1}))}rs();addEventListener('resize',rs);(function anim(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';flakes.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y/40)*.3;if(f.y>H){f.y=-5;f.x=Math.random()*W}});requestAnimationFrame(anim)})()})();
-</script>
-</body>
-</html>
+let topics=[],filterCat='all',currentTopic=null,chosenEmoji=localStorage.getItem('forum_emoji')||'🎅';
+const COLORS=['#ff5a5a','#0a84ff','#30d158','#bf5af2','#ff9f0a','#64d2ff','#ff375f'];
+function colorFor(n){let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]}
+function me(){try{return JSON.parse(localStorage.getItem('forum_me')||'null')}catch(e){return null}}
+function when(ts){const d=new Date(ts*1000),now=new Date();if(d.toDateString()===now.toDateString())return d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});return d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}
+function avaHTML(p){const e=p.avatar&&p.avatar.length<=8?p.avatar:String(p.nick||'?')[0].toUpperCase();return '<div class="ava" style="background:'+colorFor(p.nick)+'">'+esc(e)+'<span class="online"></span></div>'}
+function nickHTML(p){return '<b style="color:'+esc(p.color||'#fff')+'">'+esc(p.nick)+'</b>'+(p.admin?' <span class="check">✔</span>':'')}
+function textHTML(s){return esc(s).replace(/\[kb:([a-z0-9_]+\.gif)\]/gi,'<img class="kb" src="'+KB+'$1" alt="">')}
+async function api(path,opt){const r=await fetch(API+path,opt);const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Ошибка');return d}
+function renderCats(){$('cats').innerHTML=CATS.map(c=>'<div class="catitem" data-cat="'+c[0]+'"><div class="catcircle" style="'+(filterCat===c[0]?'border-color:#ffd54a':'')+'">'+c[1]+'</div>'+c[2]+'</div>').join('');
+document.querySelectorAll('.catitem').forEach(e=>e.onclick=()=>{filterCat=e.dataset.cat;renderCats();renderTopics()})}
+function renderTopics(){const q=$('search').value.trim().toLowerCase();
+const list=topics.filter(t=>(filterCat==='all'||(t.category||'chat')===filterCat)&&(!q||t.title.toLowerCase().includes(q)));
+$('topics').innerHTML=list.length?list.map(t=>'<div class="row" data-id="'+t.id+'">'+avaHTML(t)+'<div class="row-main">'+(t.pinned?'<div class="pin">📌 Закреплено</div>':'')+'<div class="row-title">'+esc(t.title)+'</div><div class="row-sub">'+nickHTML(t)+' · '+(CATNAME[t.category]||'')+' · 👁 '+(t.views||0)+'</div></div><div class="row-side">'+when(t.updated)+'<br><span class="badge">'+Math.max(0,(t.posts||1)-1)+'</span></div></div>').join(''):'<div class="empty">Пока пусто — создай первую тему ✨</div>';
+document.querySelectorAll('.row').forEach(e=>e.onclick=()=>openTopic(+e.dataset.id))}
+async function loadTopics(){try{topics=await api('/api/forum/topics');renderTopics()}catch(e){$('topics').innerHTML='<div class="empty">Форум просыпается, подожди минутку 🎄</div>'}}
+async function openTopic(id){currentTopic=id;const d=await api('/api/forum/topics/'+id);
+$('topic-title').textContent=d.topic.title;$('topic-meta').textContent=(CATNAME[d.topic.category]||'')+' · 👁 '+(d.topic.views||0);
+$('posts').innerHTML=d.posts.map(p=>'<div class="post">'+avaHTML(p)+'<div class="bubble">'+nickHTML(p)+' <span class="meta">'+when(p.ts)+'</span><div class="text">'+textHTML(p.text)+'</div></div></div>').join('');
+$('list-view').classList.add('hidden');$('topic-view').classList.remove('hidden');scrollTo(0,0)}
+function needAuth(errEl){if(me())return false;errEl.textContent='Сначала зарегистрируйся ниже 👇';$('auth-card').scrollIntoView({behavior:'smooth'});return true}
+function renderAuth(){const u=me();$('me-pill').textContent=u?u.nick:'Гость';
+$('auth-form').classList.toggle('hidden',!!u);$('auth-done').classList.toggle('hidden',!u);
+if(u)$('auth-who').innerHTML='Ты вошёл как '+nickHTML(u)+' '+(u.avatar||'')}
+async function auth(path){$('auth-err').textContent='';
+try{const u=await api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick:$('auth-nick').value.trim(),password:$('auth-pass').value,avatar:chosenEmoji,pin:$('auth-pin').value,color:colorFor($('auth-nick').value.trim())})});
+localStorage.setItem('forum_me',JSON.stringify(u));renderAuth();scrollTo({top:0,behavior:'smooth'})}catch(e){$('auth-err').textContent=e.message}}
+$('register').onclick=()=>auth('/api/forum/register');$('login').onclick=()=>auth('/api/forum/login');
+$('logout').onclick=()=>{localStorage.removeItem('forum_me');renderAuth()};
+$('create').onclick=async()=>{if(needAuth($('new-err')))return;$('new-err').textContent='';
+try{const d=await api('/api/forum/topics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:me().token,title:$('new-title').value.trim(),text:$('new-text').value.trim(),category:$('new-cat').value})});
+$('new-title').value='';$('new-text').value='';await loadTopics();openTopic(d.id)}catch(e){$('new-err').textContent=e.message}};
+$('reply-send').onclick=async()=>{if(needAuth($('reply-err')))return;$('reply-err').textContent='';
+try{await api('/api/forum/topics/'+currentTopic+'/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:me().token,text:$('reply-text').value.trim()})});
+$('reply-text').value='';openTopic(currentTopic);loadTopics()}catch(e){$('reply-err').textContent=e.message}};
+$('back').onclick=()=>{$('topic-view').classList.add('hidden');$('list-view').classList.remove('hidden');loadTopics()};
+$('search').oninput=renderTopics;
+$('tab-all').onclick=()=>{filterCat='all';$('tab-all').classList.add('active');$('tab-cats').classList.remove('active');renderCats();renderTopics()};
+$('tab-cats').onclick=()=>{$('tab-cats').classList.add('active');$('tab-all').classList.remove('active')};
+const goNew=()=>$('new-card').scrollIntoView({behavior:'smooth'});$('plus').onclick=goNew;$('nav-new').onclick=goNew;
+$('nav-home').onclick=()=>scrollTo({top:0,behavior:'smooth'});$('nav-me').onclick=()=>$('auth-card').scrollIntoView({behavior:'smooth'});
+['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{chosenEmoji=e;localStorage.setItem('forum_emoji',e)};$('emoji-pick').appendChild(b)});
+const KOL=['smile.gif','biggrin.gif','ded_moroz.gif','icq_hi.gif','lol.gif','cry.gif','heart.gif','kiss.gif','santa.gif','gamer.gif','meowth.gif','snoozer_likelinux_man.gif'];
+function fillKb(box,ta){box.innerHTML=KOL.map(k=>'<img src="'+KB+k+'" data-k="'+k+'">').join('');box.querySelectorAll('img').forEach(i=>i.onclick=()=>{ta.value+=' [kb:'+i.dataset.k+'] ';ta.focus()})}
+fillKb($('kb-new'),$('new-text'));fillKb($('kb-reply'),$('reply-text'));
+$('kb-btn-new').onclick=()=>$('kb-new').classList.toggle('open');$('kb-btn-reply').onclick=()=>$('kb-reply').classList.toggle('open');
+for(let i=0;i<28;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.opacity=.25+Math.random()*.6;f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*10)+'s';$('snow').appendChild(f)}
+renderCats();renderAuth();loadTopics();
+</script></body></html>
