@@ -64,6 +64,16 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 <div class="kolobki" id="kb-reply"></div>
 <button class="btn" id="reply-send">Отправить</button><div class="err" id="reply-err"></div></section>
 </div>
+<div id="profile-view" class="hidden">
+<button class="btn ghost small" id="profile-back">← Форум</button>
+<section class="card" style="text-align:center">
+<div id="profile-ava" style="width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:58px;margin:8px auto;background:#7d3cff"></div>
+<h2 id="profile-nick" style="margin:6px"></h2>
+<div class="meta" id="profile-meta"></div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:14px"><span class="pill" id="profile-topics">Тем: 0</span><span class="pill" id="profile-posts">Сообщений: 0</span></div>
+</section>
+<h2>📝 Мои темы</h2><div id="my-topics"></div>
+</div>
 <section class="card" id="new-card">
 <h2>✨ Новая тема</h2>
 <select id="new-cat"><option value="newyear">🎄 Новый год</option><option value="chat" selected>💬 Общение</option><option value="games">🎮 Игры</option><option value="tech">📱 Техника и телефоны</option><option value="movies">🎬 Сериалы и кино</option><option value="help">❓ Помощь</option></select>
@@ -120,7 +130,16 @@ $('search').oninput=renderTopics;
 $('tab-all').onclick=()=>{filterCat='all';$('tab-all').classList.add('active');$('tab-cats').classList.remove('active');renderCats();renderTopics()};
 $('tab-cats').onclick=()=>{$('tab-cats').classList.add('active');$('tab-all').classList.remove('active')};
 const goNew=()=>$('new-card').scrollIntoView({behavior:'smooth'});$('plus').onclick=goNew;$('nav-new').onclick=goNew;
-$('nav-home').onclick=()=>scrollTo({top:0,behavior:'smooth'});$('nav-me').onclick=()=>$('auth-card').scrollIntoView({behavior:'smooth'});
+$('nav-home').onclick=()=>{$('profile-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('list-view').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};$('nav-me').onclick=()=>{const u=me();if(!u){$('auth-card').scrollIntoView({behavior:'smooth'});return}
+$('list-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('profile-view').classList.remove('hidden');
+$('profile-ava').textContent=u.avatar||'🎅';$('profile-ava').style.background=colorFor(u.nick);
+$('profile-nick').innerHTML=nickHTML(u);$('profile-meta').textContent=u.admin?'👑 Создатель E.Y.L Forum':'Участник E.Y.L Forum';
+const mine=topics.filter(x=>x.nick===u.nick);$('profile-topics').textContent='Тем: '+mine.length;
+$('profile-posts').textContent='Сообщений: '+mine.reduce((a,x)=>a+(x.posts||0),0);
+$('my-topics').innerHTML=mine.length?mine.map(x=>'<div class="row" data-id="'+x.id+'">'+avaHTML(x)+'<div class="row-main"><div class="row-title">'+esc(x.title)+'</div><div class="row-sub">'+(CATNAME[x.category]||'')+' · 👁 '+(x.views||0)+'</div></div></div>').join(''):'<div class="empty">Ты ещё не создавал тем ✨</div>';
+document.querySelectorAll('#my-topics .row').forEach(e=>e.onclick=()=>{$('profile-view').classList.add('hidden');openTopic(+e.dataset.id)});
+scrollTo(0,0)};
+$('profile-back').onclick=()=>{$('profile-view').classList.add('hidden');$('list-view').classList.remove('hidden')};
 ['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{chosenEmoji=e;localStorage.setItem('forum_emoji',e)};$('emoji-pick').appendChild(b)});
 const KOL=['smile.gif','biggrin.gif','ded_moroz.gif','icq_hi.gif','lol.gif','heart.gif','kiss.gif','santa.gif','gamer.gif','meowth.gif','snoozer_likelinux_man.gif'];
 function fillKb(box,ta){box.innerHTML=KOL.map(k=>'<img src="'+KB+k+'" data-k="'+k+'">').join('');box.querySelectorAll('img').forEach(i=>i.onclick=()=>{ta.value+=' [kb:'+i.dataset.k+'] ';ta.focus()})}
