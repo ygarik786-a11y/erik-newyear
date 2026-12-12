@@ -32,7 +32,7 @@ textarea{min-height:92px}.btn{border:0;border-radius:999px;padding:13px 18px;fon
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-10px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh)}}
 .err{color:#ff8a8a;min-height:20px}.ok{color:#7ee787}
 .ig-head{display:flex;gap:18px;align-items:center}.ig-ava{width:96px;height:96px;flex:0 0 96px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:#7d3cff;border:3px solid #333}
-.ig-stats{flex:1;display:flex;justify-content:space-around;text-align:center}.ig-stats b{display:block;font-size:20px}.ig-stats span{color:#98989f;font-size:14px}
+.ig-stats{flex:1;display:flex;justify-content:space-around;text-align:center;gap:6px}.ig-stats>div{min-width:64px}.ig-stats b{display:block;font-size:20px}.ig-stats span{color:#98989f;font-size:14px}
 .ig-btns{display:flex;gap:8px;margin:14px 0}.ig-btns .btn{flex:1;margin:0}.hl{display:flex;gap:16px;overflow-x:auto;padding:8px 2px}.hl div{text-align:center;font-size:13px;color:#ddd}
 .hl i{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#1c1c1e;border:2px solid #444;font-size:29px;font-style:normal;margin-bottom:5px}
 .ig-tabs{display:flex;border-top:1px solid #26262a;margin-top:10px}.ig-tabs button{flex:1;background:none;border:0;color:#98989f;font-size:22px;padding:11px;cursor:pointer}.ig-tabs button.active{color:#fff;border-top:2px solid #fff}
@@ -128,7 +128,7 @@ $('list-view').classList.add('hidden');$('topic-view').classList.remove('hidden'
 function needAuth(errEl){if(me())return false;errEl.textContent='Сначала зарегистрируйся ниже 👇';$('auth-card').scrollIntoView({behavior:'smooth'});return true}
 function renderAuth(){const u=me();$('me-pill').textContent=u?u.nick:'Гость';
 $('auth-form').classList.toggle('hidden',!!u);$('auth-done').classList.toggle('hidden',!u);
-if(u)$('auth-who').innerHTML='Ты вошёл как '+nickHTML(u)+' '+(u.avatar||'')}
+if(u)$('auth-who').innerHTML='Ты вошёл как '+nickHTML(u)}
 async function auth(path){$('auth-err').textContent='';
 try{const u=await api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick:$('auth-nick').value.trim(),password:$('auth-pass').value,avatar:chosenEmoji,pin:$('auth-pin').value,color:colorFor($('auth-nick').value.trim())})});
 localStorage.setItem('forum_me',JSON.stringify(u));renderAuth();scrollTo({top:0,behavior:'smooth'})}catch(e){$('auth-err').textContent=e.message}}
@@ -148,7 +148,7 @@ const goNew=()=>$('new-card').scrollIntoView({behavior:'smooth'});$('plus').oncl
 $('nav-home').onclick=()=>{$('profile-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('list-view').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};$('nav-me').onclick=()=>{const u=me();if(u&&u.nick.toLowerCase()==='erik'&&u.avatar!=='erik1'&&u.avatar!=='erik2'){u.avatar='erik1';localStorage.setItem('forum_me',JSON.stringify(u))}if(!u){$('auth-card').scrollIntoView({behavior:'smooth'});return}
 $('list-view').classList.add('hidden');$('topic-view').classList.add('hidden');$('profile-view').classList.remove('hidden');
 if(u.avatar==='erik1'||u.avatar==='erik2'){$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+u.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{$('profile-ava').textContent=u.avatar||'🎅'}$('profile-ava').style.background=colorFor(u.nick);
-$('profile-nick').innerHTML=nickHTML(u);$('profile-meta').textContent=u.admin?'👑 Создатель E.Y.L Forum':'Участник E.Y.L Forum';
+$('profile-nick').innerHTML=nickHTML(u);$('profile-meta').textContent=(u.admin||u.nick.toLowerCase()==='erik')?'👑 Создатель E.Y.L Forum':'Участник E.Y.L Forum';
 const mine=topics.filter(x=>x.nick===u.nick);$('st-topics').textContent=mine.length;
 $('st-posts').textContent=mine.reduce((a,x)=>a+(x.posts||0),0);$('st-views').textContent=mine.reduce((a,x)=>a+(x.views||0),0);$('profile-bio').textContent=u.bio||'';$('bio-input').value=u.bio||'';$('erik-gallery').classList.toggle('hidden',u.nick.toLowerCase()!=='erik');$('profile-hl').innerHTML=CATS.slice(1).map(c=>'<div><i>'+c[1]+'</i>'+c[2]+'</div>').join('');
 $('my-topics').innerHTML=mine.length?mine.map(x=>'<div class="row" data-id="'+x.id+'">'+avaHTML(x)+'<div class="row-main"><div class="row-title">'+esc(x.title)+'</div><div class="row-sub">'+(CATNAME[x.category]||'')+' · 👁 '+(x.views||0)+'</div></div></div>').join(''):'<div class="empty">Ты ещё не создавал тем ✨</div>';
@@ -166,7 +166,7 @@ $('pick-erik1').onclick=()=>{chosenEmoji='erik1';$('profile-ava').innerHTML='<im
 $('pick-erik2').onclick=()=>{chosenEmoji='erik2';$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/erik-ava2.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'};
 $('share-profile').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share-profile').textContent='Ссылка скопирована ✓'}catch(e){}};
 $('save-profile').onclick=async()=>{try{const d=await api('/api/forum/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:me().token,bio:$('bio-input').value.trim(),avatar:chosenEmoji})});
-const u=me();u.bio=d.bio;u.avatar=d.avatar;localStorage.setItem('forum_me',JSON.stringify(u));$('profile-bio').textContent=d.bio;if(d.avatar==='erik1'||d.avatar==='erik2'){$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+d.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{$('profile-ava').textContent=d.avatar}$('edit-box').classList.add('hidden')}catch(e){$('profile-err').textContent=e.message}};
+const u=me();u.bio=d.bio;u.avatar=d.avatar;if(d.token)u.token=d.token;localStorage.setItem('forum_me',JSON.stringify(u));$('profile-bio').textContent=d.bio;if(d.avatar==='erik1'||d.avatar==='erik2'){$('profile-ava').innerHTML='<img src="https://eriksocial.alwaysdata.net/static/'+d.avatar.replace('erik','erik-ava')+'.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{$('profile-ava').textContent=d.avatar}$('edit-box').classList.add('hidden')}catch(e){$('profile-err').textContent='Нажми «Выйти» наверху и войди ещё раз — и всё сохранится'}};
 ['🎅','😎','🥰','🦸','🎄','⭐','🔥','🐺','🦁','🐱','🐶','👑','💛','🎮','🚀','🌙','😂','😍','🤩','🥳','🦊','🐻','🐼','🦄','👻','🤖'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{chosenEmoji=e;$('profile-ava').textContent=e};$('emoji-pick2').appendChild(b)});
 renderCats();renderAuth();loadTopics();
 </script></body></html>
