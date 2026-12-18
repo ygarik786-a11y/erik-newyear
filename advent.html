@@ -469,10 +469,11 @@ const POOL = [
 ];
 // У каждого человека свой набор записей: зерно хранится только на его телефоне,
 // поэтому дверцы и тексты у всех разные, а на одном телефоне не меняются.
-let adventSeed = parseInt(localStorage.getItem('eyl_advent_seed') || '0', 10);
+const adventSeedKey = 'eyl_advent_seed_' + new Date().getFullYear();
+let adventSeed = parseInt(localStorage.getItem(adventSeedKey) || '0', 10);
 if (!adventSeed) {
   adventSeed = Math.floor(Math.random() * 2147483646) + 1;
-  localStorage.setItem('eyl_advent_seed', String(adventSeed));
+  localStorage.setItem(adventSeedKey, String(adventSeed));
 }
 function adventRand() {
   adventSeed |= 0; adventSeed = adventSeed + 0x6D2B79F5 | 0;
