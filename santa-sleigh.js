@@ -41,20 +41,20 @@ var sky=document.createElement('div');sky.id='santaSky';document.body.appendChil
 
 function deer(x,y,s,o,lead){
  return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">
- <path class="deerLeg" d="M66 84 L38 122 L20 118" stroke="#4a2c18" stroke-width="10" fill="none" stroke-linecap="round"/>
- <path class="deerLeg deerLeg2" d="M86 86 L96 126 L114 120" stroke="#5d3820" stroke-width="10" fill="none" stroke-linecap="round"/>
- <path class="deerLeg deerLeg2" d="M126 84 L104 120 L86 116" stroke="#4a2c18" stroke-width="10" fill="none" stroke-linecap="round"/>
- <path class="deerLeg" d="M142 80 L164 112 L182 106" stroke="#5d3820" stroke-width="10" fill="none" stroke-linecap="round"/>
- <path d="M52 64 Q86 40 138 54 Q158 68 142 88 Q92 104 58 86 Q40 76 52 64Z" fill="#8a5a32" stroke="#ffd54f" stroke-width="2"/>
- <path d="M62 78 Q102 94 140 72 Q130 92 92 92 Q66 90 62 78Z" fill="#c99a63"/>
- <path d="M146 58 Q170 48 174 30 Q158 34 148 48Z" fill="#5d3820"/>
- <path d="M64 64 Q44 44 30 26 L52 14 Q72 36 84 58Z" fill="#8a5a32"/>
- <ellipse cx="30" cy="24" rx="27" ry="16" fill="#9c6638" transform="rotate(-16 30 24)"/>
- <path d="M8 30 Q-6 36 0 46 Q14 48 22 38Z" fill="#6b4022"/>
+ <path class="deerLeg" d="M66 84 L38 122 L20 118" stroke="#11151d" stroke-width="13" fill="none" stroke-linecap="round"/>
+ <path class="deerLeg deerLeg2" d="M86 86 L96 126 L114 120" stroke="#171c26" stroke-width="13" fill="none" stroke-linecap="round"/>
+ <path class="deerLeg deerLeg2" d="M126 84 L104 120 L86 116" stroke="#11151d" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <path class="deerLeg" d="M142 80 L164 112 L182 106" stroke="#171c26" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <path d="M52 64 Q86 40 138 54 Q158 68 142 88 Q92 104 58 86 Q40 76 52 64Z" fill="#232936" stroke="#ffd54f" stroke-width="2"/>
+ <path d="M62 78 Q102 94 140 72 Q130 92 92 92 Q66 90 62 78Z" fill="#3d465c"/>
+ <path d="M146 58 Q170 48 174 30 Q158 34 148 48Z" fill="#171c26"/>
+ <path d="M64 64 Q44 44 30 26 L52 14 Q72 36 84 58Z" fill="#232936"/>
+ <ellipse cx="30" cy="24" rx="27" ry="16" fill="#2a3142" transform="rotate(-16 30 24)"/>
+ <path d="M8 30 Q-6 36 0 46 Q14 48 22 38Z" fill="#1a1f2a"/>
  <circle cx="2" cy="40" r="${lead?7:5}" fill="${lead?'#ff1744':'#2b1a0e'}"/>
  <circle cx="30" cy="20" r="4.5" fill="#160d06"/>
- <path d="M46 14 Q62 2 70 -12 Q54 -8 44 4Z" fill="#5d3820"/>
- <path d="M38 10 Q30 -24 2 -40 M32 -8 Q14 -10 2 -24 M50 8 Q58 -26 84 -40 M54 -10 Q72 -16 80 -30" stroke="#3e2513" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M46 14 Q62 2 70 -12 Q54 -8 44 4Z" fill="#171c26"/>
+ <path d="M38 10 Q30 -24 2 -40 M32 -8 Q14 -10 2 -24 M50 8 Q58 -26 84 -40 M54 -10 Q72 -16 80 -30" stroke="#0c0f16" stroke-width="8" fill="none" stroke-linecap="round"/>
  <path d="M56 38 Q70 54 62 76" stroke="#c62828" stroke-width="9" fill="none"/>
  <circle cx="64" cy="58" r="6" fill="#ffd54f"/>
  </g>`;
@@ -145,21 +145,21 @@ function sparks(){
   (function(el){setTimeout(function(){el.remove()},2900)})(s);
  }
 }
-function bells(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C();[1568,2093,2637,2093].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.5);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.55)})}catch(e){}}
+function bells(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C();var notes=[[659,.22],[659,.22],[659,.44],[659,.22],[659,.22],[659,.44],[659,.22],[784,.22],[523,.22],[587,.22],[659,.66],[698,.22],[698,.22],[698,.22],[698,.22],[698,.22],[659,.22],[659,.22],[659,.22],[659,.22],[587,.22],[587,.22],[659,.22],[587,.44],[784,.44]];var t=ctx.currentTime+.05;notes.forEach(function(n){var o=ctx.createOscillator(),g=ctx.createGain(),o2=ctx.createOscillator(),g2=ctx.createGain();o.type='triangle';o.frequency.value=n[0];o2.type='sine';o2.frequency.value=n[0]*2;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+n[1]*.95);g2.gain.setValueAtTime(.05,t);g2.gain.exponentialRampToValueAtTime(.001,t+n[1]*.7);o.connect(g);g.connect(ctx.destination);o2.connect(g2);g2.connect(ctx.destination);o.start(t);o.stop(t+n[1]);o2.start(t);o2.stop(t+n[1]*.75);t+=n[1]});setTimeout(function(){try{ctx.close()}catch(e){}},9000)}catch(e){}}
 function speak(){
  bells();
- try{
-  var u=new SpeechSynthesisUtterance('Хо-хо-хо! С Новым годом!');
-  u.lang='ru-RU';u.rate=.92;u.pitch=.82;u.volume=1;
+ setTimeout(function(){try{
+  var u=new SpeechSynthesisUtterance('Ho ho ho! Merry Christmas and Happy New Year!');
+  u.lang='en-US';u.rate=.88;u.pitch=.62;u.volume=1;
   var vs=speechSynthesis.getVoices();
-  var v=vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ru')===0&&/pavel|yuri|dmitri|male|муж/i.test(x.name)})||vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ru')===0});
+  var v=vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('en')===0&&/david|daniel|christopher|male|guy/i.test(x.name)})||vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('en')===0});
   if(v)u.voice=v;
   speechSynthesis.cancel();speechSynthesis.speak(u);
- }catch(e){}
+ }catch(e){}},2600);
 }
 function fly(withVoice){
  if(flying)return;flying=true;
- sky.innerHTML='<div id="santaMoon"></div><div class="santaCloud" style="left:4%;top:34px;width:190px"></div><div class="santaCloud" style="left:52%;top:96px;width:230px"></div><div id="santaFly">'+svg+'<div id="santaBubble">Хо-хо-хо! С Новым годом!</div></div>';
+ sky.innerHTML='<div id="santaMoon"></div><div class="santaCloud" style="left:4%;top:34px;width:190px"></div><div class="santaCloud" style="left:52%;top:96px;width:230px"></div><div id="santaFly">'+svg+'<div id="santaBubble">Ho-ho-ho! Happy New Year!</div></div>';
  gifts();sparks();sparkTimer=setInterval(sparks,420);
  if(withVoice)speak();
  setTimeout(function(){sky.innerHTML='';flying=false;clearInterval(sparkTimer)},19500);
