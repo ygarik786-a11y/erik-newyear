@@ -16,6 +16,9 @@ css.textContent=`
 @keyframes deerGallop{from{transform:rotate(-15deg)}to{transform:rotate(16deg)}}
 .santaBeard{transform-origin:492px 96px;animation:beardSway 1.1s ease-in-out infinite alternate}
 @keyframes beardSway{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}
+#santaMoon{position:absolute;right:6%;top:6px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffde7,#ffe082 55%,#ffca28);box-shadow:0 0 60px 28px rgba(255,224,130,.45);opacity:.95}
+.santaCloud{position:absolute;height:34px;border-radius:999px;background:rgba(255,255,255,.16);filter:blur(2px);animation:cloudMove 9s linear infinite alternate}
+@keyframes cloudMove{from{transform:translateX(-18px)}to{transform:translateX(26px)}}
 #santaBubble{position:absolute;right:92px;top:-44px;background:#fff;color:#b71c1c;font-weight:900;font-size:19px;padding:10px 14px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:bubblePop .5s ease both;white-space:nowrap}
 #santaBubble:after{content:"";position:absolute;left:34px;bottom:-10px;border:6px solid transparent;border-top-color:#fff;border-left-color:#fff}
 @keyframes bubblePop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
@@ -25,7 +28,10 @@ css.textContent=`
 @keyframes giftFall{to{transform:translateY(112vh) rotate(340deg)}}
 .spark{position:fixed;width:7px;height:7px;border-radius:50%;background:#ffe082;box-shadow:0 0 12px 4px rgba(255,213,79,.85);z-index:997;pointer-events:none;animation:sparkFall 2.8s ease-out forwards}
 @keyframes sparkFall{to{transform:translate(70px,150px) scale(.15);opacity:0}}
-@media(max-width:640px){#santaSky{top:88px;height:270px}#santaFly{width:440px;top:74px}#santaBubble{font-size:15px;right:8px}}
+@media(max-width:640px){#santaSky{top:88px;height:270px}#santaFly{width:440px;top:74px}#santaMoon{position:absolute;right:6%;top:6px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffde7,#ffe082 55%,#ffca28);box-shadow:0 0 60px 28px rgba(255,224,130,.45);opacity:.95}
+.santaCloud{position:absolute;height:34px;border-radius:999px;background:rgba(255,255,255,.16);filter:blur(2px);animation:cloudMove 9s linear infinite alternate}
+@keyframes cloudMove{from{transform:translateX(-18px)}to{transform:translateX(26px)}}
+#santaBubble{font-size:15px;right:8px}}
 `;
 document.head.appendChild(css);
 var btn=document.createElement('button');btn.id='santaBtn';btn.type='button';btn.textContent='🎅 Дед Мороз летит! Нажми';
@@ -39,11 +45,11 @@ function deer(x,y,s,o,lead){
  <path class="deerLeg deerLeg2" d="M86 86 L96 126 L114 120" stroke="#5d3820" stroke-width="10" fill="none" stroke-linecap="round"/>
  <path class="deerLeg deerLeg2" d="M126 84 L104 120 L86 116" stroke="#4a2c18" stroke-width="10" fill="none" stroke-linecap="round"/>
  <path class="deerLeg" d="M142 80 L164 112 L182 106" stroke="#5d3820" stroke-width="10" fill="none" stroke-linecap="round"/>
- <path d="M52 64 Q86 40 138 54 Q158 68 142 88 Q92 104 58 86 Q40 76 52 64Z" fill="#7a4b28"/>
- <path d="M62 78 Q102 94 140 72 Q130 92 92 92 Q66 90 62 78Z" fill="#b07a45"/>
+ <path d="M52 64 Q86 40 138 54 Q158 68 142 88 Q92 104 58 86 Q40 76 52 64Z" fill="#8a5a32" stroke="#ffd54f" stroke-width="2"/>
+ <path d="M62 78 Q102 94 140 72 Q130 92 92 92 Q66 90 62 78Z" fill="#c99a63"/>
  <path d="M146 58 Q170 48 174 30 Q158 34 148 48Z" fill="#5d3820"/>
- <path d="M64 64 Q44 44 30 26 L52 14 Q72 36 84 58Z" fill="#7a4b28"/>
- <ellipse cx="30" cy="24" rx="27" ry="16" fill="#8a5a32" transform="rotate(-16 30 24)"/>
+ <path d="M64 64 Q44 44 30 26 L52 14 Q72 36 84 58Z" fill="#8a5a32"/>
+ <ellipse cx="30" cy="24" rx="27" ry="16" fill="#9c6638" transform="rotate(-16 30 24)"/>
  <path d="M8 30 Q-6 36 0 46 Q14 48 22 38Z" fill="#6b4022"/>
  <circle cx="2" cy="40" r="${lead?7:5}" fill="${lead?'#ff1744':'#2b1a0e'}"/>
  <circle cx="30" cy="20" r="4.5" fill="#160d06"/>
@@ -139,19 +145,21 @@ function sparks(){
   (function(el){setTimeout(function(){el.remove()},2900)})(s);
  }
 }
+function bells(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C();[1568,2093,2637,2093].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.5);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.55)})}catch(e){}}
 function speak(){
+ bells();
  try{
   var u=new SpeechSynthesisUtterance('Хо-хо-хо! С Новым годом!');
-  u.lang='ru-RU';u.rate=.86;u.pitch=.5;u.volume=1;
+  u.lang='ru-RU';u.rate=.92;u.pitch=.82;u.volume=1;
   var vs=speechSynthesis.getVoices();
-  var v=vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ru')===0});
+  var v=vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ru')===0&&/pavel|yuri|dmitri|male|муж/i.test(x.name)})||vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ru')===0});
   if(v)u.voice=v;
   speechSynthesis.cancel();speechSynthesis.speak(u);
  }catch(e){}
 }
 function fly(withVoice){
  if(flying)return;flying=true;
- sky.innerHTML='<div id="santaFly">'+svg+'<div id="santaBubble">Хо-хо-хо! С Новым годом!</div></div>';
+ sky.innerHTML='<div id="santaMoon"></div><div class="santaCloud" style="left:4%;top:34px;width:190px"></div><div class="santaCloud" style="left:52%;top:96px;width:230px"></div><div id="santaFly">'+svg+'<div id="santaBubble">Хо-хо-хо! С Новым годом!</div></div>';
  gifts();sparks();sparkTimer=setInterval(sparks,420);
  if(withVoice)speak();
  setTimeout(function(){sky.innerHTML='';flying=false;clearInterval(sparkTimer)},19500);
