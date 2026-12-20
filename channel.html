@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📺 Новогодний канал — Erik New Year</title>
+<meta name="description" content="Новогодний канал: мультики, песни и поздравления идут сами один за другим, как настоящий телик. От компании E.Y.L.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#0a0e27 0%,#1a1a3e 50%,#0f2027 100%);color:#fff;min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.container{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:14px 12px 50px;text-align:center}
+h1{font-size:1.7em;margin-bottom:4px;text-shadow:0 0 20px rgba(255,215,0,.5)}
+.subtitle{color:#bbb;margin-bottom:14px;font-size:1em}
+.tv{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:2px solid rgba(255,213,74,.45);box-shadow:0 10px 34px rgba(0,0,0,.55)}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.onair{position:absolute;top:10px;left:10px;z-index:5;background:rgba(198,40,40,.92);color:#fff;font-weight:800;font-size:.85em;padding:5px 12px;border-radius:999px;display:none;letter-spacing:.5px}
+.onair.on{display:block}
+.bigplay{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(5,8,30,.55);cursor:pointer;border:0;width:100%;color:#fff;font-family:inherit}
+.bigplay .circle{width:92px;height:92px;border-radius:50%;background:#c62828;display:flex;align-items:center;justify-content:center;font-size:2.6em;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.5);animation:pulse 1.8s ease-in-out infinite}
+.bigplay .label{font-size:1.35em;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.bigplay .hint{font-size:.95em;color:#ffe9a8;text-shadow:0 2px 8px rgba(0,0,0,.8);padding:0 16px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.now{margin-top:12px;font-size:1.08em;line-height:1.45}
+.now b{color:#ffd54f}
+.next{color:#aab;font-size:.95em;margin-top:2px}
+.controls{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.controls button{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.05em;font-weight:700;padding:13px 20px;border-radius:14px;cursor:pointer;font-family:inherit;transition:all .25s}
+.controls button:hover{background:rgba(255,255,255,.2)}
+.controls button.main{background:#2e7d32;border-color:#2e7d32}
+.controls button.main:hover{background:#388e3c}
+.program{margin-top:26px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px 14px}
+.program h2{font-size:1.25em;margin-bottom:12px;text-align:center}
+.program ol{list-style:none}
+.program li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:1.02em;line-height:1.35}
+.program li:hover{background:rgba(255,255,255,.08)}
+.program li.current{background:rgba(46,125,50,.45);border:1px solid rgba(129,199,132,.6)}
+.program li .num{color:#889;min-width:30px;text-align:right;font-size:.9em}
+.program li .ico{font-size:1.15em}
+.program li .badge{margin-left:auto;background:#c62828;color:#fff;font-size:.75em;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;display:none}
+.program li.current .badge{display:block}
+.footer{color:#666;margin-top:30px;font-size:.9em;text-align:center}
+.footer a{color:#9db2e0}
+</style>
+<style id="pretty-nav">
+.topnav{position:sticky;top:0;z-index:50;display:flex;justify-content:center;gap:8px;padding:12px 10px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(10,10,60,.92),rgba(60,10,90,.92),rgba(0,70,40,.92));backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,213,74,.45);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.topnav a{flex:1 1 118px;max-width:168px;text-align:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff!important;text-decoration:none;padding:11px 8px;border-radius:999px;font-size:15px;font-weight:800;white-space:nowrap;transition:all .25s}
+.topnav a:hover{background:linear-gradient(90deg,#ffb300,#ff5a8a);color:#111!important;transform:translateY(-1px)}
+.topnav a.active{background:linear-gradient(90deg,#ffb300,#ff5a8a);color:#111!important}
+@media(max-width:640px){.topnav a{flex:1 1 30%;font-size:14px;padding:10px 4px}}
+</style><style id="even-all">
+html,body{overflow-x:hidden!important;max-width:100%}
+img,video,canvas{max-width:100%!important;height:auto}
+.card,.panel,.box,.section{max-width:760px;margin-left:auto!important;margin-right:auto!important;width:calc(100% - 24px)!important;box-sizing:border-box}
+h1,h2{text-align:center}
+button,.btn{box-sizing:border-box}
+</style></head>
+<body>
+<nav class="topnav"><a href="/">🏠 Главная</a><a href="/channel.html" class="active">📺 Канал</a><a href="/countdown.html">⏳ Отсчёты</a><a href="/advent.html">🎁 Календарь</a><a href="/wish.html">🎅 Желание</a><a href="https://ygarik786-a11y.github.io/eyl-games/">🎮 Игры</a><a href="https://eyl.wispbyte.app">🌐 E.Y.L</a></nav>
+<canvas class="snow" id="snow"></canvas>
+<div class="container">
+  <h1>📺 Новогодний канал</h1>
+  <div class="subtitle">Мультики, песни и поздравления — как настоящий телик 🎄</div>
+
+  <div class="tv">
+    <div id="player"></div>
+    <div class="onair" id="onair">🔴 В ЭФИРЕ</div>
+    <button class="bigplay" id="bigPlay" onclick="turnOn()">
+      <span class="circle">▶</span>
+      <span class="label">Включить канал</span>
+      <span class="hint">Нажми один раз — дальше всё пойдёт само, одно за другим</span>
+    </button>
+  </div>
+
+  <div class="now" id="nowLine">Сейчас в программе: <b id="nowTitle">—</b></div>
+  <div class="next" id="nextLine"></div>
+
+  <div class="controls">
+    <button class="main" onclick="nextVideo()">⏭ Следующее</button>
+    <button onclick="reshuffle()">🔀 Перемешать</button>
+  </div>
+
+  <div class="program">
+    <h2>📋 Программа передач</h2>
+    <ol id="programList"></ol>
+  </div>
+
+  <div class="footer">От компании <b>E.Y.L</b> 👑 · <a href="https://eyl.wispbyte.app">Наша соцсеть E.Y.L</a></div>
+</div>
+
+<script>
+// Программа канала: мультики 🎬, песни 🎵, поздравления 🎅
+const SHOWS = [
+  {id:'XuG3wbxPdT4', t:'Зима в Простоквашино', k:'🎬'},
+  {id:'grFRFHNu0Yc', t:'Дед Мороз и лето', k:'🎬'},
+  {id:'DtG1nfijvuY', t:'Снеговик-почтовик', k:'🎬'},
+  {id:'2YpQMvH8kXY', t:'Когда зажигаются ёлки', k:'🎬'},
+  {id:'PBQkOmW6BX4', t:'Новогодняя сказка', k:'🎬'},
+  {id:'_sJ3ft2M7AM', t:'Падал прошлогодний снег', k:'🎬'},
+  {id:'W1aYUwHK4HM', t:'Ну, погоди! Новогодний выпуск', k:'🎬'},
+  {id:'PQwFr_rIGbk', t:'Щелкунчик', k:'🎬'},
+  {id:'I75ytEpsmug', t:'Ночь перед Рождеством', k:'🎬'},
+  {id:'xo-OGBntVKg', t:'Дед Мороз и Серый волк', k:'🎬'},
+  {id:'I6UCIW9U7lU', t:'Новогодняя ночь', k:'🎬'},
+  {id:'kjqtNOrNnmQ', t:'Двенадцать месяцев', k:'🎬'},
+  {id:'a9EMZitlNn8', t:'Снежная королева', k:'🎬'},
+  {id:'YUr3rE2SVJE', t:'Новогоднее путешествие', k:'🎬'},
+  {id:'A5IuW1Xs1_w', t:'Умка', k:'🎬'},
+  {id:'ftgdsvAyX4I', t:'Тимошкина ёлка', k:'🎬'},
+  {id:'lmnF-cfJ4wQ', t:'Мороз Иванович', k:'🎬'},
+  {id:'AUmnuVLkNq8', t:'Жёлтый слон', k:'🎬'},
+  {id:'T_hMr4NuUA0', t:'Сборник новогодних мультиков', k:'🎬'},
+  {id:'xviBEvbxgZ0', t:'Дискотека Авария — Новогодняя', k:'🎵'},
+  {id:'3Uo0JAUWijM', t:'ABBA — Happy New Year', k:'🎵'},
+  {id:'E8gmARGvPlI', t:'Wham! — Last Christmas', k:'🎵'},
+  {id:'yXQViqx6GMY', t:'Mariah Carey — All I Want for Christmas Is You', k:'🎵'},
+  {id:'eBZBz15hthk', t:'Снежинка (из «Чародеев»)', k:'🎵'},
+  {id:'JiNSUtqrItg', t:'ВИА «Пламя» — Снег кружится', k:'🎵'},
+  {id:'uijCD4Ee49E', t:'В лесу родилась ёлочка', k:'🎵'},
+  {id:'BDFCRcWTkw4', t:'Boney M. — Feliz Navidad', k:'🎵'},
+  {id:'BOUcQR6p3io', t:'Расскажи, Снегурочка', k:'🎵'},
+  {id:'-iC0RyP4hgE', t:'Поздравление от Деда Мороза', k:'🎅'},
+  {id:'_521AHfPupI', t:'Поздравление от Дедушки Мороза', k:'🎅'}
+];
+
+let order = [];      // порядок показа (индексы в SHOWS)
+let pos = 0;         // текущая позиция в order
+let player = null;
+let started = false;
+
+function shuffled(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Перемешиваем так, чтобы мультики, песни и поздравления чередовались,
+// а не шли пять мультиков подряд
+function buildOrder(){
+  const cartoons = shuffled(SHOWS.map((s,i)=>i).filter(i=>SHOWS[i].k==='🎬'));
+  const songs    = shuffled(SHOWS.map((s,i)=>i).filter(i=>SHOWS[i].k==='🎵'));
+  const greets   = shuffled(SHOWS.map((s,i)=>i).filter(i=>SHOWS[i].k==='🎅'));
+  const out = [];
+  // канал открывает весёлая песня
+  const opener = SHOWS.findIndex(s=>s.id==='xviBEvbxgZ0');
+  const si = songs.indexOf(opener);
+  if (si >= 0) songs.splice(si,1);
+  out.push(opener);
+  let ci = 0, gi = 0, sj = 0;
+  while (ci < cartoons.length || sj < songs.length || gi < greets.length){
+    if (ci < cartoons.length) out.push(cartoons[ci++]);
+    if (ci < cartoons.length) out.push(cartoons[ci++]);
+    if (sj < songs.length) out.push(songs[sj++]);
+    if (ci < cartoons.length) out.push(cartoons[ci++]);
+    if (gi < greets.length) out.push(greets[gi++]);
+    else if (sj < songs.length) out.push(songs[sj++]);
+  }
+  return out;
+}
+
+function renderProgram(){
+  const ol = document.getElementById('programList');
+  ol.innerHTML = '';
+  order.forEach((showIdx, i) => {
+    const s = SHOWS[showIdx];
+    const li = document.createElement('li');
+    if (i === pos) li.className = 'current';
+    li.innerHTML = '<span class="num">' + (i+1) + '.</span><span class="ico">' + s.k +
+      '</span><span>' + s.t + '</span><span class="badge">▶ ИДЁТ</span>';
+    li.onclick = () => jumpTo(i);
+    ol.appendChild(li);
+  });
+  document.getElementById('nowTitle').textContent = SHOWS[order[pos]].k + ' ' + SHOWS[order[pos]].t;
+  const nxt = order[(pos + 1) % order.length];
+  document.getElementById('nextLine').textContent = 'Дальше: ' + SHOWS[nxt].k + ' ' + SHOWS[nxt].t;
+}
+
+function playCurrent(){
+  if (!player || !player.loadVideoById) return;
+  player.loadVideoById(SHOWS[order[pos]].id);
+  renderProgram();
+}
+
+function nextVideo(){
+  pos++;
+  if (pos >= order.length){ order = buildOrder(); pos = 0; }
+  if (started) playCurrent(); else renderProgram();
+}
+
+function jumpTo(i){
+  pos = i;
+  if (!started){ turnOn(); return; }
+  playCurrent();
+}
+
+function reshuffle(){
+  const currentId = SHOWS[order[pos]].id;
+  order = buildOrder();
+  pos = 0;
+  if (SHOWS[order[0]].id === currentId && order.length > 1){
+    [order[0], order[1]] = [order[1], order[0]];
+  }
+  if (started) playCurrent(); else renderProgram();
+}
+
+function turnOn(){
+  started = true;
+  document.getElementById('bigPlay').style.display = 'none';
+  document.getElementById('onair').classList.add('on');
+  playCurrent();
+}
+
+// YouTube-плеер
+const tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(tag);
+
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('player', {
+    videoId: SHOWS[order[pos]].id,
+    playerVars: { rel: 0, playsinline: 1, hl: 'ru' },
+    events: {
+      onStateChange: (e) => {
+        if (e.data === YT.PlayerState.ENDED && started) nextVideo();
+      },
+      onError: () => { if (started) nextVideo(); }
+    }
+  });
+}
+
+order = buildOrder();
+renderProgram();
+
+// Снег
+const cv = document.getElementById('snow'), ctx = cv.getContext('2d');
+let W, H, flakes = [];
+function sizeSnow(){ W = cv.width = innerWidth; H = cv.height = innerHeight;
+  flakes = Array.from({length: 90}, () => ({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*2.4+0.6, s: Math.random()*0.9+0.3, o: Math.random()*0.5+0.3 })); }
+sizeSnow(); addEventListener('resize', sizeSnow);
+(function drawSnow(){
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff';
+  for (const f of flakes){
+    ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+    f.y += f.s; f.x += Math.sin(f.y / 40) * 0.3;
+    if (f.y > H) { f.y = -4; f.x = Math.random()*W; }
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawSnow);
+})();
+</script>
+</body>
+</html>
